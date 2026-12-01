@@ -7,6 +7,7 @@
 <p>
   <a href="https://orange-3dv-team.github.io/MoBack/"><img src="https://img.shields.io/badge/Project%20Page-MoBack-2C78FF?style=flat-square" alt="Project Page"></a>
   <img src="https://img.shields.io/badge/arXiv-Coming%20Soon-B31B1B?style=flat-square&logo=arxiv&logoColor=white" alt="arXiv Coming Soon">
+  <a href="https://huggingface.co/ShaoDingBao/MoBack-Turbo"><img src="https://img.shields.io/badge/Hugging%20Face-MoBack--Turbo-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face: MoBack-Turbo"></a>
   <a href="https://www.modelscope.cn/models/lalaalla/MoBack-Turbo"><img src="https://img.shields.io/badge/ModelScope-MoBack--Turbo-624AFF?style=flat-square" alt="ModelScope: MoBack-Turbo"></a>
   <a href="comfyui/README.md"><img src="https://img.shields.io/badge/ComfyUI-Supported-2C78FF?style=flat-square" alt="ComfyUI Supported"></a>
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
@@ -37,14 +38,14 @@
 
 ## Roadmap
 
-- **[2026-12]** Released the **MoBack-Turbo** pretrained weights on [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo).
+- **[2026-12]** Released the **MoBack-Turbo** pretrained weights on [Hugging Face](https://huggingface.co/ShaoDingBao/MoBack-Turbo) and [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo).
 - **[2026-11]** Released the **MoBack-Turbo** inference codebase, custom Triton kernels (VSA, RoPE, modulation, VAE padding), low-VRAM offloading modes, and native ComfyUI nodes.
 
 ### Release Checklist
 
 - [x] **Project Page** — Interactive gallery and benchmark comparisons at [orange-3dv-team.github.io/MoBack](https://orange-3dv-team.github.io/MoBack/).
 - [x] **Inference Code & ComfyUI Integration** — Standalone CLI, custom Triton kernels, multi-tier VRAM offloading, Task C keyframe helper, and native ComfyUI workflows.
-- [x] **MoBack-Turbo Weights** — Distilled MoBack-Turbo experts, query conditioner weights, and paired Turbo LoRA adapters on [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo).
+- [x] **MoBack-Turbo Weights** — Distilled MoBack-Turbo experts, query conditioner weights, and paired Turbo LoRA adapters on [Hugging Face](https://huggingface.co/ShaoDingBao/MoBack-Turbo) and [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo).
 - [ ] **Technical Report** — Release the arXiv paper for *MoBack: End-to-End Video Background Replacement with Versatile Guidance*.
 - [ ] **Stage-1 Aligned MLLM–DiT Checkpoint** — Release the Stage-1 aligned text-to-video model (`Qwen3-VL` + learnable queries/connector + `Wan` DiT).
 
@@ -119,13 +120,16 @@ MoBack-Turbo requires local paths to four components:
 
 | CLI Flag | Component | Download / Source | Expected Contents |
 | :--- | :--- | :--- | :--- |
-| `--model` | **MoBack-Turbo bundle** | [ModelScope (`lalaalla/MoBack-Turbo`)](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo) | `high_noise_model/`, `low_noise_model/`, `query_contract.json`, `query_ema.safetensors` |
+| `--model` | **MoBack-Turbo bundle** | [Hugging Face](https://huggingface.co/ShaoDingBao/MoBack-Turbo) · [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo) | `high_noise_model/`, `low_noise_model/`, `query_contract.json`, `query_ema.safetensors` |
 | `--lora` | **Paired Turbo LoRAs** | Included in `MoBack-Turbo/adapters/` | `high_noise_model.safetensors` and `low_noise_model.safetensors` (both required) |
 | `--qwen` | **Qwen3-VL-8B-Instruct** | [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) · [ModelScope](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct) | Complete local directory (weights, tokenizer, video processor, chat template) |
 | `--vae` | **Wan VAE** | [Hugging Face](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B) · [ModelScope](https://www.modelscope.cn/models/Wan-AI/Wan2.2-T2V-A14B) | `Wan2.1_VAE.pth` distributed with `Wan2.2-T2V-A14B` |
 
 ```bash
-# Download MoBack-Turbo (includes paired adapters/) from ModelScope
+# Option 1: Download from Hugging Face (includes paired adapters/)
+hf download ShaoDingBao/MoBack-Turbo --local-dir weights/MoBack-Turbo
+
+# Option 2: Download from ModelScope (includes paired adapters/)
 pip install modelscope
 modelscope download --model lalaalla/MoBack-Turbo --local_dir weights/MoBack-Turbo
 ```
