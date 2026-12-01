@@ -19,6 +19,7 @@
   <a href="#roadmap">Roadmap</a> •
   <a href="#overview">Overview</a> •
   <a href="#architecture">Architecture</a> •
+  <a href="#agent-assisted-setup">Agent Setup</a> •
   <a href="#installation">Installation</a> •
   <a href="#model-weights">Model Weights</a> •
   <a href="#quick-start">Quick Start</a> •
@@ -86,6 +87,27 @@ This repository provides **MoBack-Turbo**, the fast **4-step deterministic disti
 
 ---
 
+## Agent-Assisted Setup
+
+Prefer letting an AI coding agent (**Claude Code**, **Codex**, **Antigravity**, **Cursor**, **Gemini CLI**, **Windsurf**, etc.) deploy the repository for you? This repo ships with a machine-actionable playbook ([`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md)) and a zero-dependency hardware/weight checker ([`scripts/check_env.py`](scripts/check_env.py)).
+
+Paste one sentence into your coding agent:
+
+```text
+Clone https://github.com/Orange-3DV-Team/MoBack (or use this checkout), read AGENTS.md, run python3 scripts/check_env.py --weights weights --check-mirrors --json, install the matching CUDA PyTorch environment, download the required weights from the fastest reachable hub (Hugging Face / HF-Mirror / ModelScope), pick the right VRAM flags for my GPU, and run a verification smoke test.
+```
+
+<details>
+<summary><b>中文一句话部署提示词（可直接复制给 AI Agent）</b></summary>
+
+```text
+克隆 https://github.com/Orange-3DV-Team/MoBack（或直接使用当前目录），阅读 AGENTS.md 并运行 python3 scripts/check_env.py --weights weights --check-mirrors --json，按本机 GPU 显存和 CUDA 版本自动配置 .venv 环境，自动选择最快的镜像源（ModelScope / HF-Mirror / Hugging Face）下载所需权重，匹配合适的显存优化参数并跑通冒烟测试。
+```
+
+</details>
+
+---
+
 ## Installation
 
 > [!NOTE]
@@ -119,13 +141,13 @@ python infer.py --help
 
 MoBack-Turbo requires local paths to four components:
 
-| CLI Flag | Component | Download / Source | Expected Contents |
+| CLI&nbsp;Flag | Component | Download / Source | Expected Contents |
 | :--- | :--- | :--- | :--- |
-| `--model` | **MoBack-Turbo bundle** | [Hugging Face](https://huggingface.co/ShaoDingBao/MoBack-Turbo) · [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo) | `high_noise_model/`, `low_noise_model/`, `query_contract.json`, `query_ema.safetensors` |
-| `--lora` | **Paired Turbo LoRAs** | Included in `MoBack-Turbo/adapters/` | `high_noise_model.safetensors` and `low_noise_model.safetensors` (both required) |
-| `--conditioner` *(T2V)* | **Stage-1 KD T2V conditioner** | Included in `MoBack-Turbo/stage1_t2v/` (`845 MB`) | `query_conditioner.safetensors` (`Qwen3-VL` rank-64 LoRA + queries + connector) and `query_contract.json` |
-| `--qwen` | **Qwen3-VL-8B-Instruct** | [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) · [ModelScope](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct) | Complete local directory (weights, tokenizer, video processor, chat template) |
-| `--vae` / `--wan` | **Wan2.2-T2V-A14B & VAE** | [Hugging Face](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B) · [ModelScope](https://www.modelscope.cn/models/Wan-AI/Wan2.2-T2V-A14B) | `Wan2.1_VAE.pth` (plus `high_noise_model/` & `low_noise_model/` for Stage-1 T2V) |
+| <code>-&#8288;-&#8288;model</code> | **MoBack-Turbo bundle** | [Hugging Face](https://huggingface.co/ShaoDingBao/MoBack-Turbo) · [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo) | `high_noise_model/`, `low_noise_model/`, `query_contract.json`, `query_ema.safetensors` |
+| <code>-&#8288;-&#8288;lora</code> | **Paired Turbo LoRAs** | Included in `MoBack-Turbo/adapters/` | `high_noise_model.safetensors` and `low_noise_model.safetensors` (both required) |
+| <code>-&#8288;-&#8288;conditioner</code> | **Stage-1 KD T2V conditioner** | Included in `MoBack-Turbo/stage1_t2v/` (`845 MB`) | `query_conditioner.safetensors` (`Qwen3-VL` rank-64 LoRA + queries + connector) and `query_contract.json` |
+| <code>-&#8288;-&#8288;qwen</code> | **Qwen3-VL-8B-Instruct** | [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) · [ModelScope](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct) | Complete local directory (weights, tokenizer, video processor, chat template) |
+| <code>-&#8288;-&#8288;vae</code>&nbsp;/&nbsp;<code>-&#8288;-&#8288;wan</code> | **Wan2.2-T2V-A14B & VAE** | [Hugging Face](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B) · [ModelScope](https://www.modelscope.cn/models/Wan-AI/Wan2.2-T2V-A14B) | `Wan2.1_VAE.pth` (plus `high_noise_model/` & `low_noise_model/` for Stage-1 T2V) |
 
 ```bash
 # Option 1: Download from Hugging Face (full bundle: MoBack-Turbo + adapters/ + stage1_t2v/)
@@ -324,9 +346,12 @@ CUDA_VISIBLE_DEVICES=0 python infer_t2v.py \
 
 ```text
 MoBack/
+├── AGENTS.md                # End-to-end playbook for AI coding agents (Claude Code, Codex, Cursor, etc.)
+├── CLAUDE.md                # Claude Code entrypoint referencing AGENTS.md
 ├── infer.py                 # CLI entrypoint for 4-step MoBack-Turbo background replacement
 ├── infer_t2v.py             # CLI entrypoint for Stage-1 aligned MLLM-DiT text-to-video inference
 ├── edit_keyframes.py        # Optional Gemini-compatible keyframe editor for Task C
+├── scripts/                 # Zero-dependency environment, GPU/VRAM, mirror, and weight checker (check_env.py)
 ├── pipelines/               # Turbo editing pipeline, Stage-1 T2V pipeline, flow samplers, keyframe planner
 ├── models/                  # Model loaders, MoBack/WanT2V experts, Wan VAE, Qwen3-VL conditioner, LoRA/offload
 ├── ops/                     # Custom Triton kernels (VSA, RoPE, modulation, VAE padding) & FastVideo ops
@@ -353,10 +378,11 @@ If you find MoBack or MoBack-Turbo useful in your research or applications, plea
 
 ## Acknowledgements & License
 
-MoBack-Turbo builds upon and adapts components from the following open-source projects:
+MoBack and MoBack-Turbo build upon and adapt components from the following open-source projects:
 
 - **[Wan](https://github.com/Wan-Video/Wan2.1)** & **[VideoX-Fun](https://github.com/aigc-apps/VideoX-Fun)** — Wan DiT backbone and causal 3D VAE
 - **[LightX2V](https://github.com/ModelTC/LightX2V)** — Four-step distillation schedule and LoRA conventions
-- **FastVideo** — Forward Triton block-sparse attention kernels (adapted from commit `10bdf5e076b8b2a0152a365bd0f0ebb4c7230a04`; see [`ops/fastvideo/LICENSE`](ops/fastvideo/LICENSE))
+- **[FastVideo](https://github.com/hao-ai-lab/FastVideo)** — Forward Triton block-sparse attention kernels (adapted from commit [`10bdf5e`](https://github.com/hao-ai-lab/FastVideo/commit/10bdf5e076b8b2a0152a365bd0f0ebb4c7230a04); see [`ops/fastvideo/LICENSE`](ops/fastvideo/LICENSE))
+- **[FlowPortal](https://github.com/gaowenshuo/FlowPortalRelease)** — Residual-corrected flow framework used in synthetic training pair construction for MoBack-100K
 
 Pretrained model weights are subject to their respective licenses. This codebase is released under the **[Apache License 2.0](LICENSE)**.
