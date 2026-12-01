@@ -1,0 +1,2 @@
+{"id": "vbench_corgi", "prompt": "A cute corgi running along a sunlit sandy beach as gentle ocean waves roll onto the shore, cinematic golden hour lighting, shallow depth of field.", "height": 512, "width": 512, "num_frames": 49, "fps": 16, "seed": 2027}
+{"id": "widescreen_lanterns", "prompt": "A quiet rain-slicked cobblestone alley in an ancient town at dusk, warm glowing red lanterns swaying softly in the breeze, reflections shimmering on the wet stone.", "height": 480, "width": 832, "num_frames": 49, "fps": 16, "seed": 42}

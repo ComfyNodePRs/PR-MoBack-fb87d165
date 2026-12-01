@@ -228,11 +228,19 @@ class WanSelfAttention(nn.Module):
             and self.norm_q.weight.dtype == torch.bfloat16
             and rope.dtype in (torch.float32, torch.complex64, torch.complex128)
         ):
-            q, k = normalize_and_rotate(q, k, self.norm_q, self.norm_k, rope, self.num_heads)
+            q, k = normalize_and_rotate(
+                q, k, self.norm_q, self.norm_k, rope, self.num_heads, inplace=True
+            )
         else:
             q, k = self.norm_q(q).view(shape), self.norm_k(k).view(shape)
             q, k = rope_apply_qk_with_precomputed_freqs(q, k, rope)
         v = self.v(x).view(shape)
+        if self.vsa_sparsity is None:
+            attn = nn.functional.scaled_dot_product_attention(
+                q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2)
+            )
+            del q, k, v
+            return self.o(attn.transpose(1, 2).contiguous().flatten(2))
         gate = self.gate_compress(x).view(shape)
         return self.o(segmented_vsa(q, k, v, gate, layout, self.vsa_sparsity).flatten(2))
 
@@ -798,3 +806,163 @@ class MoBackTransformer(nn.Module):
         target_tokens = self.head(hidden_states, time_embed)
         target_grid_sizes = [[target_frames, patch_height, patch_width]] * batch_size
         return torch.stack(self.unpatchify(target_tokens, target_grid_sizes))
+
+
+def build_t2v_position_ids(batch_size, frames, height, width, device):
+    """Build standard 3D Wan (t, h, w) coordinates for dense T2V tokens."""
+    t_idx = torch.arange(frames, device=device)
+    h_idx = torch.arange(height, device=device)
+    w_idx = torch.arange(width, device=device)
+    grid_t, grid_h, grid_w = torch.meshgrid(t_idx, h_idx, w_idx, indexing="ij")
+    coords = torch.stack([grid_t.reshape(-1), grid_h.reshape(-1), grid_w.reshape(-1)], dim=-1)
+    return coords.unsqueeze(0).expand(batch_size, -1, -1).contiguous()
+
+
+@lru_cache(maxsize=8)
+def _cached_t2v_rope_real(batch_size, frames, height, width, head_dim, device):
+    freqs = torch.cat(
+        [
+            rope_params(1024, width_d)
+            for width_d in (head_dim - 4 * (head_dim // 6), 2 * (head_dim // 6), 2 * (head_dim // 6))
+        ],
+        dim=1,
+    ).to(device)
+    pos_ids = build_t2v_position_ids(1, frames, height, width, device)
+    cis = precompute_rope_with_position_ids(pos_ids, freqs)
+    real = torch.view_as_real(cis).reshape(1, cis.shape[1], head_dim)
+    return real.expand(batch_size, -1, -1).contiguous()
+
+
+class WanT2VTransformer(nn.Module):
+    """Native Wan2.2-T2V-A14B expert (dense self-attention) for Stage-1 aligned T2V inference."""
+
+    def __init__(self, config):
+        super().__init__()
+        if config.get("model_type", "t2v") != "t2v":
+            raise ValueError(f"Expected a Wan T2V expert config, got {config.get('model_type')!r}")
+        self.patch_size = tuple(config.get("patch_size", (1, 2, 2)))
+        self.dim = dim = int(config["dim"])
+        self.freq_dim = int(config.get("freq_dim", 256))
+        self.in_dim = int(config.get("in_dim", 16))
+        self.out_dim = int(config.get("out_dim", 16))
+        self.text_len = int(config.get("text_len", 512))
+        self.text_dim = int(config.get("text_dim", 4096))
+        self.num_heads = int(config["num_heads"])
+        self.head_dim = dim // self.num_heads
+        eps = float(config.get("eps", 1e-6))
+        window_size = tuple(config.get("window_size", (-1, -1)))
+        qk_norm = bool(config.get("qk_norm", True))
+        cross_attn_norm = bool(config.get("cross_attn_norm", True))
+
+        self.patch_embedding = nn.Conv3d(
+            self.in_dim, dim, self.patch_size, stride=self.patch_size
+        )
+        self.text_embedding = nn.Sequential(
+            nn.Linear(self.text_dim, dim), nn.GELU(approximate="tanh"), nn.Linear(dim, dim)
+        )
+        self.time_embedding = nn.Sequential(
+            nn.Linear(self.freq_dim, dim), nn.SiLU(), nn.Linear(dim, dim)
+        )
+        self.time_projection = nn.Sequential(nn.SiLU(), nn.Linear(dim, 6 * dim))
+        self.block_adapters = None
+        self.offload_blocks = None
+        self.blocks = nn.ModuleList(
+            [
+                WanAttentionBlock(
+                    dim,
+                    int(config["ffn_dim"]),
+                    self.num_heads,
+                    window_size,
+                    qk_norm,
+                    cross_attn_norm,
+                    eps,
+                )
+                for _ in range(int(config["num_layers"]))
+            ]
+        )
+        self.head = Head(dim, self.out_dim, self.patch_size, eps)
+        d = self.head_dim
+        self.freqs = torch.cat(
+            [rope_params(1024, width) for width in (d - 4 * (d // 6), 2 * (d // 6), 2 * (d // 6))],
+            dim=1,
+        )
+
+    def unpatchify(self, x, grid_sizes):
+        c = self.out_dim
+        sizes = grid_sizes.tolist() if isinstance(grid_sizes, torch.Tensor) else grid_sizes
+        out = []
+        for u, v in zip(x, sizes):
+            u = u[: math.prod(v)].view(*v, *self.patch_size, c)
+            u = torch.einsum("fhwpqrc->cfphqwr", u)
+            u = u.reshape(c, *[i * j for i, j in zip(v, self.patch_size)])
+            out.append(u)
+        return out
+
+    def forward(self, x, t, context):
+        if not isinstance(x, torch.Tensor) or x.ndim != 5:
+            raise ValueError("x must be a [B, C, F, H, W] latent tensor")
+        device, dtype = x.device, x.dtype
+        batch_size = x.shape[0]
+        features = self.patch_embedding(x)
+        _, _, frames, patch_height, patch_width = features.shape
+        hidden_states = features.flatten(2).transpose(1, 2).contiguous()
+        del features
+
+        if torch.is_inference_mode_enabled() and device.type == "cuda":
+            rope_freqs = _cached_t2v_rope_real(
+                batch_size, frames, patch_height, patch_width, self.head_dim, device
+            )
+        else:
+            self.freqs = self.freqs.to(device)
+            pos_ids = build_t2v_position_ids(batch_size, frames, patch_height, patch_width, device)
+            rope_freqs = precompute_rope_with_position_ids(pos_ids, self.freqs)
+
+        time_input_dtype = self.time_embedding[0].weight.dtype
+        time_input = sinusoidal_embedding_1d(self.freq_dim, t).to(
+            device=device, dtype=time_input_dtype
+        )
+        time_embed = self.time_embedding(time_input).to(dtype)
+        modulation = self.time_projection(time_embed).unflatten(1, (6, self.dim))
+
+        if isinstance(context, torch.Tensor):
+            if context.shape[1] > self.text_len:
+                raise ValueError("Query context exceeds the expert context length")
+            if context.shape[1] < self.text_len:
+                context = nn.functional.pad(context, (0, 0, 0, self.text_len - context.shape[1]))
+            context = self.text_embedding(context)
+        else:
+            if any(item.shape[0] > self.text_len for item in context):
+                raise ValueError("Query context exceeds the expert context length")
+            context = self.text_embedding(
+                torch.stack(
+                    [
+                        nn.functional.pad(item, (0, 0, 0, self.text_len - item.shape[0]))
+                        for item in context
+                    ]
+                )
+            )
+
+        if self.offload_blocks is not None:
+            hidden_states = run_offloaded_blocks(
+                self.blocks,
+                self.offload_blocks,
+                self.block_adapters,
+                hidden_states,
+                modulation,
+                context,
+                rope_freqs,
+                None,
+                None,
+            )
+        else:
+            for index, block in enumerate(self.blocks):
+                inputs = (hidden_states, modulation, context, rope_freqs, None, None)
+                if self.block_adapters is None:
+                    hidden_states = block(*inputs)
+                else:
+                    hidden_states = run_offloaded_block(block, self.block_adapters[index], inputs)
+                del inputs
+
+        tokens = self.head(hidden_states, time_embed)
+        grid_sizes = [[frames, patch_height, patch_width]] * batch_size
+        return torch.stack(self.unpatchify(tokens, grid_sizes))

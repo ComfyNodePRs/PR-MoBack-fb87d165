@@ -114,7 +114,11 @@ class Qwen3VLQueryConditioner(nn.Module):
         self.config = config
         qwen_config = AutoConfig.from_pretrained(config.base_model_path)
         backbone = self._load_text_backbone(config, torch_dtype)
-        visual = self._load_visual_backbone(config, qwen_config, torch_dtype)
+        visual = (
+            self._load_visual_backbone(config, qwen_config, torch_dtype)
+            if config.load_visual_backbone
+            else None
+        )
         backbone.requires_grad_(False)
         backbone.config.use_cache = False
         # Load the complete pretrained decoder first, then bypass its final norm.

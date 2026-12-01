@@ -69,10 +69,14 @@ def merge_lightx2v(model, path, strength=1.0, merge_dtype="model"):
 @torch.no_grad()
 def prepare_block_offload(model, path, device):
     """Keep CPU block weights untouched (instant mmap load) and group pinned LoRA adapters by block."""
-    pairs, _ = _adapter_pairs(model, path)
     for name, module in model.named_children():
         if name != "blocks":
             module.to(device)
+    if path is None:
+        model.block_adapters = None
+        model.offload_blocks = [block.state_dict() for block in model.blocks]
+        return
+    pairs, _ = _adapter_pairs(model, path)
     adapters = [[] for _ in model.blocks]
     use_pin = device.type == "cuda"
     for name, down, up, scale in pairs:

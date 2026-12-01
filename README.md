@@ -22,6 +22,7 @@
   <a href="#installation">Installation</a> •
   <a href="#model-weights">Model Weights</a> •
   <a href="#quick-start">Quick Start</a> •
+  <a href="#stage-1-t2v-inference">Stage-1 T2V</a> •
   <a href="#memory-optimization">Memory Optimization</a> •
   <a href="#comfyui-integration">ComfyUI</a> •
   <a href="#keyframe-editing-task-c">Keyframe Editing</a> •
@@ -38,7 +39,7 @@
 
 ## Roadmap
 
-- **[2026-12]** Released the **MoBack-Turbo** pretrained weights on [Hugging Face](https://huggingface.co/ShaoDingBao/MoBack-Turbo) and [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo).
+- **[2026-12]** Released the **MoBack-Turbo** weights and the **Stage-1 Vision-based KD T2V conditioner** (`stage1_t2v/`, VBench **82.61**) on [Hugging Face](https://huggingface.co/ShaoDingBao/MoBack-Turbo) and [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo), along with the standalone T2V inference pipeline (`infer_t2v.py`).
 - **[2026-11]** Released the **MoBack-Turbo** inference codebase, custom Triton kernels (VSA, RoPE, modulation, VAE padding), low-VRAM offloading modes, and native ComfyUI nodes.
 
 ### Release Checklist
@@ -46,8 +47,8 @@
 - [x] **Project Page** — Interactive gallery and benchmark comparisons at [orange-3dv-team.github.io/MoBack](https://orange-3dv-team.github.io/MoBack/).
 - [x] **Inference Code & ComfyUI Integration** — Standalone CLI, custom Triton kernels, multi-tier VRAM offloading, Task C keyframe helper, and native ComfyUI workflows.
 - [x] **MoBack-Turbo Weights** — Distilled MoBack-Turbo experts, query conditioner weights, and paired Turbo LoRA adapters on [Hugging Face](https://huggingface.co/ShaoDingBao/MoBack-Turbo) and [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo).
+- [x] **Stage-1 Aligned MLLM–DiT Checkpoint & T2V Pipeline** — Vision-based KD `Qwen3-VL` LoRA + learnable queries/connector (`stage1_t2v/` on [Hugging Face](https://huggingface.co/ShaoDingBao/MoBack-Turbo/tree/main/stage1_t2v) & [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo/files)) and standalone `infer_t2v.py` pipeline for native `Wan2.2-T2V-A14B`.
 - [ ] **Technical Report** — Release the arXiv paper for *MoBack: End-to-End Video Background Replacement with Versatile Guidance*.
-- [ ] **Stage-1 Aligned MLLM–DiT Checkpoint** — Release the Stage-1 aligned text-to-video model (`Qwen3-VL` + learnable queries/connector + `Wan` DiT).
 
 ---
 
@@ -122,14 +123,17 @@ MoBack-Turbo requires local paths to four components:
 | :--- | :--- | :--- | :--- |
 | `--model` | **MoBack-Turbo bundle** | [Hugging Face](https://huggingface.co/ShaoDingBao/MoBack-Turbo) · [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo) | `high_noise_model/`, `low_noise_model/`, `query_contract.json`, `query_ema.safetensors` |
 | `--lora` | **Paired Turbo LoRAs** | Included in `MoBack-Turbo/adapters/` | `high_noise_model.safetensors` and `low_noise_model.safetensors` (both required) |
+| `--conditioner` *(T2V)* | **Stage-1 KD T2V conditioner** | Included in `MoBack-Turbo/stage1_t2v/` (`845 MB`) | `query_conditioner.safetensors` (`Qwen3-VL` rank-64 LoRA + queries + connector) and `query_contract.json` |
 | `--qwen` | **Qwen3-VL-8B-Instruct** | [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) · [ModelScope](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct) | Complete local directory (weights, tokenizer, video processor, chat template) |
-| `--vae` | **Wan VAE** | [Hugging Face](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B) · [ModelScope](https://www.modelscope.cn/models/Wan-AI/Wan2.2-T2V-A14B) | `Wan2.1_VAE.pth` distributed with `Wan2.2-T2V-A14B` |
+| `--vae` / `--wan` | **Wan2.2-T2V-A14B & VAE** | [Hugging Face](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B) · [ModelScope](https://www.modelscope.cn/models/Wan-AI/Wan2.2-T2V-A14B) | `Wan2.1_VAE.pth` (plus `high_noise_model/` & `low_noise_model/` for Stage-1 T2V) |
 
 ```bash
-# Option 1: Download from Hugging Face (includes paired adapters/)
+# Option 1: Download from Hugging Face (full bundle: MoBack-Turbo + adapters/ + stage1_t2v/)
 hf download ShaoDingBao/MoBack-Turbo --local-dir weights/MoBack-Turbo
+# Or download only the 845 MB Stage-1 KD T2V conditioner:
+hf download ShaoDingBao/MoBack-Turbo --include "stage1_t2v/*" --local-dir weights/MoBack-Turbo
 
-# Option 2: Download from ModelScope (includes paired adapters/)
+# Option 2: Download from ModelScope
 pip install modelscope
 modelscope download --model lalaalla/MoBack-Turbo --local_dir weights/MoBack-Turbo
 ```
@@ -144,10 +148,14 @@ weights/
 │   ├── low_noise_model/          # config.json + Diffusers safetensors
 │   ├── query_contract.json
 │   ├── query_ema.safetensors
-│   └── adapters/                 # --lora
-│       ├── high_noise_model.safetensors
-│       └── low_noise_model.safetensors
+│   ├── adapters/                 # --lora
+│   │   ├── high_noise_model.safetensors
+│   │   └── low_noise_model.safetensors
+│   └── stage1_t2v/               # --conditioner (for infer_t2v.py)
+│       ├── query_contract.json
+│       └── query_conditioner.safetensors
 ├── Qwen3-VL-8B-Instruct/         # --qwen
+├── Wan2.2-T2V-A14B/              # --wan (Stage-1 T2V native experts + Wan2.1_VAE.pth)
 └── Wan2.1_VAE.pth                # --vae
 ```
 
@@ -279,18 +287,52 @@ Then run `infer.py` with `--manifest results/keyframes/task_c.jsonl` and a fresh
 
 ---
 
+## Stage-1 T2V Inference
+
+Use [`infer_t2v.py`](infer_t2v.py) to run pure text-to-video generation with our **Stage-1 Vision-based KD MLLM–DiT conditioner** (`stage1_t2v/`, `845 MB`: `Qwen3-VL-8B-Instruct` rank-64 LoRA + learnable queries + 2-layer MLP connector, VBench Total **82.61**) on top of the frozen native **`Wan2.2-T2V-A14B`** dual experts—no `umT5` text encoder required, and the vision tower is automatically skipped to save VRAM.
+
+### Batch Manifest (`examples/t2v.jsonl`)
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python infer_t2v.py \
+  --wan weights/Wan2.2-T2V-A14B \
+  --conditioner weights/MoBack-Turbo/stage1_t2v \
+  --qwen weights/Qwen3-VL-8B-Instruct \
+  --manifest examples/t2v.jsonl \
+  --output results/t2v
+```
+
+### Single-Prompt Quick Run
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python infer_t2v.py \
+  --wan weights/Wan2.2-T2V-A14B \
+  --conditioner weights/MoBack-Turbo/stage1_t2v \
+  --qwen weights/Qwen3-VL-8B-Instruct \
+  --prompt "A cute corgi running along a sunlit sandy beach as gentle ocean waves roll onto the shore." \
+  --id corgi --height 512 --width 512 --num-frames 49 --seed 2027 \
+  --output results/t2v
+```
+
+- **Default VBench protocol:** `--sampler unipc --steps 20 --shift 12.0 --guidance-scale 5.0 --boundary 0.875 --fps 16`. Switch to `--sampler euler` (e.g., `--steps 50`) if you prefer FlowMatch Euler.
+- **Optional 4-step Lightning T2V:** Pass `--lora /path/to/Wan2.2-Lightning-LoRA` (containing paired high/low noise LoRA safetensors) to automatically switch to `--sampler lightx2v --steps 4 --shift 5.0 --guidance-scale 1.0`.
+- **Memory optimization:** Supports the same `--offload-dit`, `--low-vram`, and `--offload-vae-cache` flags as `infer.py`.
+
+---
+
 ## Repository Structure
 
 ```text
 MoBack/
-├── infer.py                 # CLI entrypoint for 4-step batch inference
+├── infer.py                 # CLI entrypoint for 4-step MoBack-Turbo background replacement
+├── infer_t2v.py             # CLI entrypoint for Stage-1 aligned MLLM-DiT text-to-video inference
 ├── edit_keyframes.py        # Optional Gemini-compatible keyframe editor for Task C
-├── pipelines/               # LightX2V 4-step sampler, Turbo pipeline, keyframe planner
-├── models/                  # Model loaders, Wan experts, Wan VAE, Qwen3-VL query conditioner, LoRA merge
+├── pipelines/               # Turbo editing pipeline, Stage-1 T2V pipeline, flow samplers, keyframe planner
+├── models/                  # Model loaders, MoBack/WanT2V experts, Wan VAE, Qwen3-VL conditioner, LoRA/offload
 ├── ops/                     # Custom Triton kernels (VSA, RoPE, modulation, VAE padding) & FastVideo ops
 ├── video_io/                # Resolution alignment, clip sampling, Decord decoding, atomic MP4 export
 ├── comfyui/                 # Native ComfyUI custom nodes and example workflows
-├── examples/                # Sample jobs.jsonl and keyframes.json templates
+├── examples/                # Sample jobs.jsonl, t2v.jsonl, and keyframes.json templates
 └── assets/                  # Branding, visual teaser, and architecture diagram
 ```
 
