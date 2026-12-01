@@ -572,7 +572,8 @@ const I18N = {
     "cta.watchFilm": "Watch Project Film",
     "cta.paper": "arXiv Paper",
     "cta.code": "Code (GitHub)",
-    "cta.modelscope": "Model (ModelScope)",
+    "cta.hf": "Hugging Face",
+    "cta.modelscope": "ModelScope",
     "cta.gallery": "Gallery",
     "tag.soon": "Soon",
 
@@ -672,7 +673,8 @@ const I18N = {
     "cta.watchFilm": "有声观看宣传片",
     "cta.paper": "arXiv 论文",
     "cta.code": "代码仓库 (GitHub)",
-    "cta.modelscope": "模型权重 (ModelScope)",
+    "cta.hf": "模型 (Hugging Face)",
+    "cta.modelscope": "模型 (ModelScope)",
     "cta.gallery": "效果画廊",
     "tag.soon": "即将发布",
 
