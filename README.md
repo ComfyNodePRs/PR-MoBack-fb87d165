@@ -8,7 +8,7 @@
   <a href="https://orange-3dv-team.github.io/MoBack/"><img src="https://img.shields.io/badge/Project%20Page-MoBack-2C78FF?style=flat-square" alt="Project Page"></a>
   <img src="https://img.shields.io/badge/arXiv-Coming%20Soon-B31B1B?style=flat-square&logo=arxiv&logoColor=white" alt="arXiv Coming Soon">
   <a href="https://huggingface.co/ShaoDingBao/MoBack-Turbo"><img src="https://img.shields.io/badge/Hugging%20Face-MoBack--Turbo-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face: MoBack-Turbo"></a>
-  <a href="https://www.modelscope.cn/models/lalaalla/MoBack-Turbo"><img src="https://img.shields.io/badge/ModelScope-MoBack--Turbo-624AFF?style=flat-square" alt="ModelScope: MoBack-Turbo"></a>
+  <a href="https://www.modelscope.cn/models/lalaalla/MoBack-Turbo"><img src="https://img.shields.io/badge/ModelScope-MoBack--Turbo-624AFF?style=flat-square&logo=modelscope&logoColor=white" alt="ModelScope: MoBack-Turbo"></a>
   <a href="comfyui/README.md"><img src="https://img.shields.io/badge/ComfyUI-Supported-2C78FF?style=flat-square" alt="ComfyUI Supported"></a>
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/PyTorch-2.12+-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch 2.12+">
@@ -16,7 +16,7 @@
 </p>
 
 <p>
-  <a href="#roadmap">Roadmap</a> •
+  <a href="#news">News</a> •
   <a href="#overview">Overview</a> •
   <a href="#architecture">Architecture</a> •
   <a href="#agent-assisted-setup">Agent Setup</a> •
@@ -38,7 +38,7 @@
 
 ---
 
-## Roadmap
+## News
 
 - **[2026-12]** Released the **MoBack-Turbo** weights and the **Stage-1 Vision-based KD T2V conditioner** (`stage1_t2v/`, VBench **82.61**) on [Hugging Face](https://huggingface.co/ShaoDingBao/MoBack-Turbo) and [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo), along with the standalone T2V inference pipeline (`infer_t2v.py`).
 - **[2026-11]** Released the **MoBack-Turbo** inference codebase, custom Triton kernels (VSA, RoPE, modulation, VAE padding), low-VRAM offloading modes, and native ComfyUI nodes.
@@ -141,13 +141,13 @@ python infer.py --help
 
 MoBack-Turbo requires local paths to four components:
 
-| CLI&nbsp;Flag | Component | Download / Source | Expected Contents |
-| :--- | :--- | :--- | :--- |
-| <code>-&#8288;-&#8288;model</code> | **MoBack-Turbo bundle** | [Hugging Face](https://huggingface.co/ShaoDingBao/MoBack-Turbo) · [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo) | `high_noise_model/`, `low_noise_model/`, `query_contract.json`, `query_ema.safetensors` |
-| <code>-&#8288;-&#8288;lora</code> | **Paired Turbo LoRAs** | Included in `MoBack-Turbo/adapters/` | `high_noise_model.safetensors` and `low_noise_model.safetensors` (both required) |
-| <code>-&#8288;-&#8288;conditioner</code> | **Stage-1 KD T2V conditioner** | Included in `MoBack-Turbo/stage1_t2v/` (`845 MB`) | `query_conditioner.safetensors` (`Qwen3-VL` rank-64 LoRA + queries + connector) and `query_contract.json` |
-| <code>-&#8288;-&#8288;qwen</code> | **Qwen3-VL-8B-Instruct** | [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) · [ModelScope](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct) | Complete local directory (weights, tokenizer, video processor, chat template) |
-| <code>-&#8288;-&#8288;vae</code>&nbsp;/&nbsp;<code>-&#8288;-&#8288;wan</code> | **Wan2.2-T2V-A14B & VAE** | [Hugging Face](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B) · [ModelScope](https://www.modelscope.cn/models/Wan-AI/Wan2.2-T2V-A14B) | `Wan2.1_VAE.pth` (plus `high_noise_model/` & `low_noise_model/` for Stage-1 T2V) |
+| CLI&nbsp;Flag | Component | Hugging&nbsp;Face | ModelScope | Expected Contents |
+| :--- | :--- | :---: | :---: | :--- |
+| <code>-&#8288;-&#8288;model</code> | **MoBack-Turbo bundle** | [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/ShaoDingBao/MoBack-Turbo) | [![ModelScope](https://img.shields.io/badge/ModelScope-624AFF?style=flat-square&logo=modelscope&logoColor=white)](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo) | `high_noise_model/`, `low_noise_model/`, `query_contract.json`, `query_ema.safetensors` |
+| <code>-&#8288;-&#8288;lora</code> | **Paired Turbo LoRAs** | [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/ShaoDingBao/MoBack-Turbo/tree/main/adapters) | [![ModelScope](https://img.shields.io/badge/ModelScope-624AFF?style=flat-square&logo=modelscope&logoColor=white)](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo/files) | `adapters/high_noise_model.safetensors`, `adapters/low_noise_model.safetensors` *(in bundle)* |
+| <code>-&#8288;-&#8288;conditioner</code> | **Stage-1 KD T2V conditioner** | [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/ShaoDingBao/MoBack-Turbo/tree/main/stage1_t2v) | [![ModelScope](https://img.shields.io/badge/ModelScope-624AFF?style=flat-square&logo=modelscope&logoColor=white)](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo/files) | `stage1_t2v/query_conditioner.safetensors` (`845 MB`), `query_contract.json` *(in bundle)* |
+| <code>-&#8288;-&#8288;qwen</code> | **Qwen3-VL-8B-Instruct** | [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) | [![ModelScope](https://img.shields.io/badge/ModelScope-624AFF?style=flat-square&logo=modelscope&logoColor=white)](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct) | Complete local directory (weights, tokenizer, video processor, chat template) |
+| <code>-&#8288;-&#8288;vae</code>&nbsp;/&nbsp;<code>-&#8288;-&#8288;wan</code> | **Wan2.2-T2V-A14B & VAE** | [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B) | [![ModelScope](https://img.shields.io/badge/ModelScope-624AFF?style=flat-square&logo=modelscope&logoColor=white)](https://www.modelscope.cn/models/Wan-AI/Wan2.2-T2V-A14B) | `Wan2.1_VAE.pth` (plus `high_noise_model/` & `low_noise_model/` for Stage-1 T2V) |
 
 ```bash
 # Option 1: Download from Hugging Face (full bundle: MoBack-Turbo + adapters/ + stage1_t2v/)
