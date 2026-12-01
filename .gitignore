@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+weights/
+results/
+docs/
+experiments/
+tmp/
+*.safetensors
+*.pth

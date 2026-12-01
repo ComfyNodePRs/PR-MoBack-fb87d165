@@ -1,0 +1,14 @@
+{
+  "history": "full",
+  "image_config": {"imageSize": "2K", "aspectRatio": "16:9"},
+  "shots": [
+    {
+      "id": "garden",
+      "source_video": "/path/to/source.mp4",
+      "instruction": "Replace the background with a sunlit garden. Preserve the subject and match the warm afternoon light.",
+      "clips": [
+        {"clip_start_frame": 0, "num_frames": 49, "anchor_frame_indices": [0, 24, 48]}
+      ]
+    }
+  ]
+}
