@@ -34,19 +34,9 @@
 
 ## News
 
-- **[2026-12]** Released **MoBack-Turbo** weights, the **Stage-1 Vision-based KD T2V conditioner** (`stage1_t2v/`, VBench **82.61**) on [Hugging Face](https://huggingface.co/ShaoDingBao/MoBack-Turbo) & [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo), the standalone T2V pipeline (`infer_t2v.py`), and one-sentence AI agent setup ([`AGENTS.md`](AGENTS.md)).
-- **[2026-11]** Released the **MoBack-Turbo** 4-step inference codebase, custom Triton kernels, multi-tier VRAM offloading, and native ComfyUI nodes.
-
-<details>
-<summary><b>Release Checklist</b></summary>
-
-- [x] **Project Page** — [orange-3dv-team.github.io/MoBack](https://orange-3dv-team.github.io/MoBack/)
-- [x] **Inference Code & ComfyUI Nodes** — CLI (`infer.py`), custom Triton kernels, VRAM offloading, Task C keyframe helper (`edit_keyframes.py`), and ComfyUI workflows
-- [x] **MoBack-Turbo Weights** — [Hugging Face](https://huggingface.co/ShaoDingBao/MoBack-Turbo) · [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo)
-- [x] **Stage-1 KD T2V Checkpoint & Pipeline** — `stage1_t2v/` (`845 MB`) + `infer_t2v.py`
-- [ ] **Technical Report** — arXiv paper for *MoBack: End-to-End Video Background Replacement with Versatile Guidance*
-
-</details>
+- **[2026-12-01]** Open-sourced **MoBack-Turbo** — 4-step background replacement code, pretrained weights on [Hugging Face](https://huggingface.co/ShaoDingBao/MoBack-Turbo) & [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo), [Project Page](https://orange-3dv-team.github.io/MoBack/), and native [ComfyUI](comfyui/README.md) nodes *(arXiv technical report coming soon)*.
+- **[2026-12-01]** Released the **Stage-1 Vision-based KD T2V conditioner** (`stage1_t2v/`, `845 MB`, VBench **82.61**) and standalone T2V pipeline (`infer_t2v.py`) for native `Wan2.2-T2V-A14B`.
+- **[2026-12-01]** Major inference optimizations: fused Triton kernels (TMA block-sparse VSA, fused AdaLN/residual-norm, RMSNorm+RoPE+pack, channels-last 3D VAE), double-buffered async DiT block offloading (`--offload-dit` / `--low-vram`), and one-sentence AI agent deployment ([`AGENTS.md`](AGENTS.md)).
 
 ---
 
