@@ -401,6 +401,7 @@ const TABLES = {
       {
         tone: "orange",
         val: "50× Faster",
+        valZh: "提速 50×",
         tagEn: "45.67s vs. 2280s",
         tagZh: "45.67s 对比 2280s",
         descEn: "MoBack-Turbo runs 14× faster than MoBack-Base and 50× faster than Bernini.",
@@ -409,6 +410,7 @@ const TABLES = {
       {
         tone: "blue",
         val: "6 / 7 Best",
+        valZh: "6 / 7 项第一",
         tagEn: "Quality & Motion",
         tagZh: "画质与运动全面领先",
         descEn: "Top score in FP (3.94), FH (3.65), VQ (3.77), TM (3.95), DINO-P, and PCK.",
@@ -452,6 +454,7 @@ const TABLES = {
       {
         tone: "orange",
         val: "78× Faster",
+        valZh: "提速 78×",
         tagEn: "48.34s on H200",
         tagZh: "单视频仅需 48.34s",
         descEn: "13.6× faster than MoBack-Base and 78× faster than Bernini (3768s).",
@@ -479,12 +482,13 @@ const TABLES = {
         val: "27.92 dB",
         tagEn: "+6.21 dB PSNR Lead",
         tagZh: "PSNR 领先 +6.21 dB",
-        descEn: "Subframe anchors (E_s) deliver 0.8641 SSIM and 0.0917 LPIPS propagation.",
-        descZh: "子帧锚点（E_s）带来 0.8641 SSIM 与 0.0917 LPIPS 的精准传播。"
+        descEn: "Subframe anchors (<em>E</em><sub>s</sub>) deliver 0.8641 SSIM and 0.0917 LPIPS propagation.",
+        descZh: "子帧锚点（<em>E</em><sub>s</sub>）带来 0.8641 SSIM 与 0.0917 LPIPS 的精准传播。"
       },
       {
         tone: "orange",
         val: "11 / 11 Top",
+        valZh: "11 / 11 全包揽",
         tagEn: "Clean Sweep (Base + Turbo)",
         tagZh: "全部 11 项指标包揽前二",
         descEn: "MoBack-Base and MoBack-Turbo hold both #1 and #2 across every single column.",
@@ -533,6 +537,7 @@ const TABLES = {
       {
         tone: "orange",
         val: "Zero-Shot",
+        valZh: "零样本泛化",
         tagEn: "Out-of-Domain Generalization",
         tagZh: "强跨域泛化能力",
         descEn: "Outperforms commercial systems without fine-tuning on OpenVE-Bench.",
@@ -579,14 +584,22 @@ const I18N = {
     "tag.soon": "Soon",
 
     "cinema.unmute": "Enable Sound",
-    "cinema.showTitle": "Show Title",
-    "cinema.focus": "Cinema View",
-    "cinema.exitFocus": "Show Title",
 
+    "strip.modes.kicker": "Unified Paradigm",
+    "strip.psnr.kicker": "Task B Fidelity",
+    "strip.speed.kicker": "MoBack-Turbo",
+    "strip.data.kicker": "MoBack-100K",
     "strip.modes": "Text · BG Image · Keyframes in One Model",
-    "strip.psnr": "PSNR Gain over Strongest Baseline (Task B)",
-    "strip.speed": "MoBack-Turbo · 14–78× Faster (49f 720p)",
-    "strip.data": "Curated Pairs in MoBack-100K Dataset",
+    "strip.psnr": "PSNR Gain over Strongest Baseline",
+    "strip.speed": "14–78× Faster Inference (49f 720p, H200)",
+    "strip.data": "Curated Source–Target Training Pairs",
+
+    "sec.overview": "Overview",
+    "sec.gallery": "Visual Gallery",
+    "sec.method": "Methodology",
+    "sec.dataset": "Dataset",
+    "sec.benchmarks": "Benchmarks",
+    "sec.cite": "Citation",
 
     "overview.title": "Abstract & Unified Guidance",
     "abstract.body": "Video background replacement is an essential task in post-production, film, and animation, yet most existing methods handle only a single conditioning modality or rely on brittle pre-processing pipelines. <strong>MoBack</strong> unifies textual instructions (Task A), background reference images (Task B), and edited reference frames (Task C) in a single end-to-end model while faithfully preserving foreground performance. We adopt a Multi-modal Large Language Model (Qwen3-VL) aligned with a text-to-video Diffusion Transformer (Wan DiT) via multi-task pre-training and vision-based knowledge distillation from umT5, and introduce learnable reference type (<em>E</em><sub>r</sub>) and subframe anchor (<em>E</em><sub>s</sub>) embeddings for precise spatial and temporal control. Built upon MoBack-100K (105,191 pairs), MoBack and its accelerated variant MoBack-Turbo establish strong results across MoBack-Bench and OpenVE-Bench.",
@@ -605,6 +618,8 @@ const I18N = {
     "ui.copy": "Copy",
     "ui.copied": "Copied",
     "ui.prompt": "Prompt",
+    "ui.viewDemos": "Demos",
+    "ui.playing": "Now Playing",
 
     "fig1.cap": "<strong>Figure 1.</strong> MoBack unifies video background replacement across Task A (text), Task B (background image), and Task C (edited reference frames) inside one end-to-end model—preserving foreground identity and motion while adapting illumination to the target scene.",
     "fig2.cap": "<strong>Figure 2.</strong> <strong>(a) Overview:</strong> Qwen3-VL interacts with learnable queries and an MLP connector to condition Wan DiT via cross-attention, while reference, source, and target latents are concatenated with frame-aligned 3D RoPE. <strong>(b) Vision-based KD:</strong> Aligns MLLM queries with the frozen umT5 velocity field. <strong>(c) Reference embeddings:</strong> Adds <em>E</em><sub>r</sub> and <em>E</em><sub>s</sub> to reference tokens.",
@@ -637,6 +652,7 @@ const I18N = {
     "dataset.desc": "105,191 curated source–target video pairs integrating Unreal Engine renderings, real green/blue-screen production shots, and semi-synthetic film clips.",
     "kpi.pairs": "Total Source–Target Pairs",
     "kpi.taskb": "Task B Pairs (+BG Image)",
+    "kpi.sourcesVal": "3 Sources",
     "kpi.sources": "UE · Real Production · Semi-Synthetic",
     "kpi.bench": "MoBack-Bench Test Pairs",
     "kpi.semi": "Semi-Synthetic · 70,472 (67.0%)",
@@ -682,14 +698,22 @@ const I18N = {
     "tag.soon": "即将发布",
 
     "cinema.unmute": "开启声音",
-    "cinema.showTitle": "显示标题",
-    "cinema.focus": "纯净影院",
-    "cinema.exitFocus": "显示标题",
 
-    "strip.modes": "文本 · 背景参考图 · 编辑关键帧三合一统一模型",
-    "strip.psnr": "Task B 相比最强基线的 PSNR 领先幅度",
-    "strip.speed": "MoBack-Turbo · 提速 14–78×（49 帧 720p）",
-    "strip.data": "MoBack-100K 精选源-目标视频对总量",
+    "strip.modes.kicker": "统一范式",
+    "strip.psnr.kicker": "Task B 保真度",
+    "strip.speed.kicker": "MoBack-Turbo",
+    "strip.data.kicker": "MoBack-100K",
+    "strip.modes": "文本 · 背景参考图 · 编辑关键帧三合一",
+    "strip.psnr": "相比最强基线的 PSNR 领先幅度",
+    "strip.speed": "14–78× 极速推理（49 帧 720p，H200）",
+    "strip.data": "精选高质量源-目标视频对总量",
+
+    "sec.overview": "研究概览",
+    "sec.gallery": "视觉画廊",
+    "sec.method": "方法架构",
+    "sec.dataset": "数据集",
+    "sec.benchmarks": "基准评测",
+    "sec.cite": "学术引用",
 
     "overview.title": "摘要与统一引导范式",
     "abstract.body": "视频背景替换在影视后期与动画制作中至关重要，但现有方法往往只支持单一条件输入或依赖脆弱的预处理管线。<strong>MoBack</strong> 在单一端到端模型中统一支持文本指令（Task A）、背景参考图（Task B）与编辑关键帧（Task C），并充分保留前景表演与运动。我们通过多任务预训练与基于 umT5 的视觉知识蒸馏，将多模态大模型（Qwen3-VL）与视频扩散 Transformer（Wan DiT）对齐，并在参考图 token 上引入可学习的参考类型嵌入（<em>E</em><sub>r</sub>）与子帧锚点嵌入（<em>E</em><sub>s</sub>），实现精准的时空控制。基于构建的 105,191 对 MoBack-100K 数据集，MoBack 及其高效推理版本 MoBack-Turbo 在 MoBack-Bench 和 OpenVE-Bench 上均取得领先效果。",
@@ -708,6 +732,8 @@ const I18N = {
     "ui.copy": "复制",
     "ui.copied": "已复制",
     "ui.prompt": "指令",
+    "ui.viewDemos": "查看效果",
+    "ui.playing": "正在播放",
 
     "fig1.cap": "<strong>图 1.</strong> MoBack 在单一端到端模型中统一支持 Task A（文本指令）、Task B（背景参考图）与 Task C（编辑参考帧）三类视频背景替换任务，在完整保留前景身份与表演动作的同时自适应重打光。",
     "fig2.cap": "<strong>图 2.</strong> <strong>(a) 整体架构：</strong>Qwen3-VL 经可学习查询与 MLP 连接器通过交叉注意力引导 Wan DiT，同时参考图、源视频与目标视频潜变量沿帧维拼接并配以帧对齐 3D RoPE。<strong>(b) 视觉知识蒸馏：</strong>将 MLLM 查询对齐至冻结的 umT5 速度场。<strong>(c) 参考图嵌入：</strong>为参考 token 引入 <em>E</em><sub>r</sub> 与 <em>E</em><sub>s</sub>。",
@@ -740,6 +766,7 @@ const I18N = {
     "dataset.desc": "由虚幻引擎渲染、真实绿/蓝幕影视实拍与半合成影视片段共同构建的 105,191 对高质量源-目标视频数据。",
     "kpi.pairs": "源-目标视频对总量",
     "kpi.taskb": "Task B 含背景图样本对",
+    "kpi.sourcesVal": "3 大来源",
     "kpi.sources": "虚幻引擎 · 影视实拍 · 半合成",
     "kpi.bench": "MoBack-Bench 评测集",
     "kpi.semi": "半合成影视 · 70,472（67.0%）",
@@ -771,7 +798,7 @@ const I18N = {
 const state = {
   lang: "en",
   theme: "light",
-  cinemaFocus: false,
+  promoPausedByUser: false,
   galleryGroup: "film",
   galleryIndex: 0,
   galleryView: "theater",
@@ -781,8 +808,7 @@ const state = {
   t2vRate: 1,
   tableKey: "task_a",
   baselineIndex: 0,
-  baselineRate: 1,
-  usageKey: "cli"
+  baselineRate: 1
 };
 
 const MEDIA_VER = "?v=2";
@@ -873,13 +899,6 @@ function applyLanguage() {
    Full-Bleed Hero Cinema Controller
    ========================================================================== */
 
-function setCinemaFocus(enabled) {
-  state.cinemaFocus = Boolean(enabled);
-  const heroCinema = document.getElementById("promo-demo");
-  if (heroCinema) heroCinema.dataset.cinemaFocus = String(state.cinemaFocus);
-  syncCinemaFocusLabel();
-}
-
 function renderChapters() {
   const row = document.getElementById("chapterRow");
   const vid = document.getElementById("promoVideo");
@@ -892,6 +911,7 @@ function renderChapters() {
     btn.setAttribute("aria-current", String(idx === 0));
     btn.innerHTML = `<span class="ch-ts">${ch.ts}</span><span>${state.lang === "zh" ? ch.zh : ch.en}</span>`;
     btn.addEventListener("click", () => {
+      state.promoPausedByUser = false;
       vid.currentTime = ch.t;
       vid.play().catch(() => {});
       updateChapterHighlight(ch.t);
@@ -953,6 +973,7 @@ function setupHeroCinema() {
   if (watchSoundBtn) {
     watchSoundBtn.addEventListener("click", () => {
       heroCinema.scrollIntoView({ behavior: "smooth", block: "center" });
+      state.promoPausedByUser = false;
       vid.muted = false;
       vid.currentTime = 0;
       vid.play().catch(() => {});
@@ -962,21 +983,25 @@ function setupHeroCinema() {
 
   if (soundPill) {
     soundPill.addEventListener("click", () => {
+      state.promoPausedByUser = false;
       vid.muted = false;
       vid.play().catch(() => {});
       syncButtons();
     });
   }
 
-  vid.addEventListener("click", () => {
-    if (vid.paused) vid.play().catch(() => {});
-    else vid.pause();
-  });
+  const togglePromoPlay = () => {
+    if (vid.paused || vid.ended) {
+      state.promoPausedByUser = false;
+      vid.play().catch(() => {});
+    } else {
+      state.promoPausedByUser = true;
+      vid.pause();
+    }
+  };
 
-  playBtn.addEventListener("click", () => {
-    if (vid.paused || vid.ended) vid.play().catch(() => {});
-    else vid.pause();
-  });
+  vid.addEventListener("click", togglePromoPlay);
+  playBtn.addEventListener("click", togglePromoPlay);
 
   muteBtn.addEventListener("click", () => {
     vid.muted = !vid.muted;
@@ -1024,8 +1049,11 @@ function setupHeroCinema() {
     new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) vid.play().catch(() => {});
-          else if (!vid.paused) vid.pause();
+          if (entry.isIntersecting) {
+            if (!state.promoPausedByUser) vid.play().catch(() => {});
+          } else if (!vid.paused) {
+            vid.pause();
+          }
         });
       },
       { threshold: 0.1 }
@@ -1132,7 +1160,10 @@ function renderGalleryTheater() {
         <img src="${mediaUrl(c.poster)}" alt="${state.lang === "zh" ? c.titleZh : c.titleEn}" loading="lazy">
       </div>
       <div class="strip-meta">
-        <span class="strip-id">${String(idx + 1).padStart(2, "0")} · ${c.id}</span>
+        <div class="strip-meta-top">
+          <span class="strip-id">${String(idx + 1).padStart(2, "0")} · ${c.id}</span>
+          ${idx === state.galleryIndex ? `<span class="strip-live">${t("ui.playing")}</span>` : ""}
+        </div>
         <span class="strip-title">${state.lang === "zh" ? c.titleZh : c.titleEn}</span>
       </div>
     `;
@@ -1164,6 +1195,7 @@ function renderGalleryStack() {
           <div class="col-bar col-bar-top cols-${cols.length}">${renderColBarHTML(cols)}</div>
           <video class="auto-loop-video clean-video" src="${mediaUrl(item.video)}" poster="${mediaUrl(item.poster)}" muted loop playsinline preload="metadata"></video>
         </div>
+        <div class="stage-progress-track" aria-hidden="true"><span></span></div>
       </div>
       <div class="stack-row-meta">
         <h4>${state.lang === "zh" ? item.titleZh : item.titleEn}</h4>
@@ -1173,8 +1205,17 @@ function renderGalleryStack() {
     `;
     stackEl.appendChild(row);
     const v = row.querySelector("video");
+    const fill = row.querySelector(".stage-progress-track span");
     v.playbackRate = state.stageRate;
     v.addEventListener("click", () => (v.paused ? v.play().catch(() => {}) : v.pause()));
+    if (fill) {
+      const updateFill = () => {
+        const dur = v.duration || 0;
+        fill.style.width = dur > 0 ? `${Math.min(100, Math.max(0, (v.currentTime / dur) * 100))}%` : "0%";
+      };
+      v.addEventListener("timeupdate", updateFill);
+      v.addEventListener("loadedmetadata", updateFill);
+    }
     if (videoObserver) videoObserver.observe(v);
     playIfVisible(v);
   });
@@ -1295,7 +1336,7 @@ function renderTable() {
       (h) => `
       <div class="adv-cell tone-${h.tone}">
         <div class="adv-head">
-          <span class="adv-val">${h.val}</span>
+          <span class="adv-val">${state.lang === "zh" && h.valZh ? h.valZh : h.val}</span>
           <span class="adv-tag">${state.lang === "zh" ? h.tagZh : h.tagEn}</span>
         </div>
         <p>${state.lang === "zh" ? h.descZh : h.descEn}</p>
@@ -1305,13 +1346,18 @@ function renderTable() {
     .join("");
 
   document.getElementById("benchHead").innerHTML =
-    `<tr>${data.headers.map((h) => `<th>${h}</th>`).join("")}</tr>`;
+    `<tr>${data.headers.map((h, i) => `<th>${i === 0 && state.lang === "zh" && h === "Method" ? "方法" : h}</th>`).join("")}</tr>`;
+  let sawOurs = false;
   document.getElementById("benchBody").innerHTML = data.rows
     .map((r) => {
       const isOurs = r[0].includes("MoBack");
       const isTurbo = r[0].includes("Turbo");
-      const cls = isTurbo ? "ours ours-turbo" : isOurs ? "ours" : "";
-      return `<tr class="${cls}">${r.map((c) => `<td>${c}</td>`).join("")}</tr>`;
+      let cls = isTurbo ? "ours ours-turbo" : isOurs ? "ours" : "";
+      if (isOurs && !sawOurs) {
+        cls += " first-ours";
+        sawOurs = true;
+      }
+      return `<tr class="${cls.trim()}">${r.map((c) => `<td>${c}</td>`).join("")}</tr>`;
     })
     .join("");
   document.getElementById("tableNote").textContent = state.lang === "zh" ? data.noteZh : data.noteEn;
@@ -1409,18 +1455,79 @@ function setupSpeedButtons() {
   });
 }
 
+function setupStageProgress() {
+  const pairs = [
+    ["stageVideo", "stageProgressFill"],
+    ["t2vVideo", "t2vProgressFill"],
+    ["baseVideo", "baseProgressFill"]
+  ];
+  pairs.forEach(([vidId, fillId]) => {
+    const v = document.getElementById(vidId);
+    const fill = document.getElementById(fillId);
+    if (!v || !fill) return;
+    const update = () => {
+      const dur = v.duration || 0;
+      const pct = dur > 0 ? Math.min(100, Math.max(0, (v.currentTime / dur) * 100)) : 0;
+      fill.style.width = `${pct}%`;
+    };
+    v.addEventListener("timeupdate", update);
+    v.addEventListener("loadedmetadata", update);
+    v.addEventListener("emptied", () => { fill.style.width = "0%"; });
+  });
+}
+
+function setupParadigmJumps() {
+  document.querySelectorAll("[data-jump-gallery]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const group = btn.dataset.jumpGallery;
+      if (!OUR_RESULTS[group]) return;
+      state.galleryGroup = group;
+      state.galleryIndex = 0;
+      state.galleryView = "theater";
+      state.stagePausedByUser = false;
+      renderGalleryTabs();
+      renderGalleryContent();
+      const galleryEl = document.getElementById("gallery");
+      if (galleryEl) galleryEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+}
+
 function setupCopyButtons() {
   document.querySelectorAll("[data-copy-target]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const target = document.getElementById(btn.dataset.copyTarget);
       const span = btn.querySelector("span");
       if (!target || !span) return;
+      let copied = false;
       try {
-        await navigator.clipboard.writeText(target.textContent);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(target.textContent);
+          copied = true;
+        }
+      } catch {}
+      if (!copied) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = target.textContent;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch {}
+      }
+      if (copied) {
         const origKey = span.dataset.i18n;
         span.textContent = t("ui.copied");
-        setTimeout(() => { span.textContent = origKey ? t(origKey) : t("ui.copy"); }, 1500);
-      } catch {}
+        btn.classList.add("is-copied");
+        setTimeout(() => {
+          span.textContent = origKey ? t(origKey) : t("ui.copy");
+          btn.classList.remove("is-copied");
+        }, 1600);
+      }
     });
   });
 }
@@ -1453,24 +1560,34 @@ function setupLightbox() {
   closeBtn.addEventListener("click", close);
   modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      if (!modal.hidden) close();
-      else if (state.cinemaFocus) setCinemaFocus(false);
-    }
+    if (e.key === "Escape" && !modal.hidden) close();
   });
 }
 
 function setupScrollEffects() {
   const navbar = document.getElementById("navbar");
-  const onScroll = () => navbar.classList.toggle("scrolled", window.scrollY > 24);
+  const progressBar = document.getElementById("navProgressBar");
+  const navLinks = Array.from(document.querySelectorAll(".nav-links a[data-nav]"));
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    navbar.classList.toggle("scrolled", y > 24);
+    if (progressBar) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progressBar.style.width = `${Math.min(100, Math.max(0, (y / maxScroll) * 100))}%`;
+    }
+    if (y < 240) {
+      navLinks.forEach((a) => a.classList.remove("active"));
+    }
+  };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  const navLinks = Array.from(document.querySelectorAll(".nav-links a[data-nav]"));
   const sections = navLinks.map((a) => document.getElementById(a.dataset.nav)).filter(Boolean);
   if ("IntersectionObserver" in window && sections.length) {
     const spy = new IntersectionObserver(
       (entries) => {
+        if (window.scrollY < 240) return;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             navLinks.forEach((a) => a.classList.toggle("active", a.dataset.nav === entry.target.id));
@@ -1502,6 +1619,32 @@ function setupScrollEffects() {
 
   const glossary = document.querySelector(".glossary-pop");
   if (glossary) {
+    const menu = glossary.querySelector(".glossary-menu");
+    const alignGlossary = () => {
+      if (!glossary.open || !menu) return;
+      menu.style.left = "";
+      menu.style.right = "";
+      menu.style.transform = "";
+      const rect = menu.getBoundingClientRect();
+      const pad = 14;
+      if (rect.left < pad) {
+        menu.style.left = "0";
+        menu.style.right = "auto";
+        const r2 = menu.getBoundingClientRect();
+        if (r2.right > window.innerWidth - pad) {
+          menu.style.transform = `translateX(${Math.round(window.innerWidth - pad - r2.right)}px)`;
+        }
+      } else if (rect.right > window.innerWidth - pad) {
+        menu.style.right = "0";
+        menu.style.left = "auto";
+        const r2 = menu.getBoundingClientRect();
+        if (r2.left < pad) {
+          menu.style.transform = `translateX(${Math.round(pad - r2.left)}px)`;
+        }
+      }
+    };
+    glossary.addEventListener("toggle", alignGlossary);
+    window.addEventListener("resize", alignGlossary, { passive: true });
     document.addEventListener("click", (e) => {
       if (glossary.open && !glossary.contains(e.target)) glossary.open = false;
     });
@@ -1528,6 +1671,8 @@ document.addEventListener("DOMContentLoaded", () => {
   setupGalleryControls();
   setupBaselineArrows();
   setupSpeedButtons();
+  setupStageProgress();
+  setupParadigmJumps();
   setupCopyButtons();
   setupLightbox();
   setupScrollEffects();

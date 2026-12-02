@@ -38,6 +38,7 @@
         <button id="langToggle" class="nav-btn" type="button" aria-label="Switch language">中文</button>
       </div>
     </div>
+    <div class="nav-progress" aria-hidden="true"><span id="navProgressBar"></span></div>
   </header>
 
   <main>
@@ -155,21 +156,25 @@
       <!-- Crisp Light Architectural Metric Cards -->
       <div class="container container-wide key-strip-wrap">
         <div class="key-strip-grid">
-          <div class="key-metric">
+          <div class="key-metric km-blue">
+            <span class="km-eyebrow" data-i18n="strip.modes.kicker">Unified Paradigm</span>
             <span class="km-val tone-blue">3-in-1</span>
             <span class="km-lbl" data-i18n="strip.modes">Text · BG Image · Keyframes in One Model</span>
           </div>
-          <div class="key-metric">
+          <div class="key-metric km-orange">
+            <span class="km-eyebrow" data-i18n="strip.psnr.kicker">Task B Fidelity</span>
             <span class="km-val tone-orange">+6.4 dB</span>
-            <span class="km-lbl" data-i18n="strip.psnr">PSNR Gain over Strongest Baseline (Task B)</span>
+            <span class="km-lbl" data-i18n="strip.psnr">PSNR Gain over Strongest Baseline</span>
           </div>
-          <div class="key-metric">
+          <div class="key-metric km-blue">
+            <span class="km-eyebrow" data-i18n="strip.speed.kicker">MoBack-Turbo</span>
             <span class="km-val tone-blue">45.7s</span>
-            <span class="km-lbl" data-i18n="strip.speed">MoBack-Turbo · 14–78× Faster (49f 720p)</span>
+            <span class="km-lbl" data-i18n="strip.speed">14–78× Faster Inference (49f 720p, H200)</span>
           </div>
-          <div class="key-metric">
+          <div class="key-metric km-orange">
+            <span class="km-eyebrow" data-i18n="strip.data.kicker">MoBack-100K</span>
             <span class="km-val tone-orange">105,191</span>
-            <span class="km-lbl" data-i18n="strip.data">Curated Pairs in MoBack-100K Dataset</span>
+            <span class="km-lbl" data-i18n="strip.data">Curated Source–Target Training Pairs</span>
           </div>
         </div>
       </div>
@@ -179,7 +184,7 @@
     <section id="overview" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <span class="sec-index">01</span>
+          <span class="sec-index"><span class="sec-num">01</span><span class="sec-kicker-text" data-i18n="sec.overview">Overview</span></span>
           <h2 data-i18n="overview.title">Abstract &amp; Unified Guidance</h2>
         </div>
 
@@ -198,7 +203,13 @@
             </div>
             <h3 data-i18n="taskA.title">Text-Guided Replacement</h3>
             <p data-i18n="taskA.desc">Synthesizes dynamic environments, atmosphere, and physically plausible foreground relighting directly from natural-language prompts—no external matting required.</p>
-            <div class="paradigm-io" data-i18n="taskA.io">Source Video + Text Instruction</div>
+            <div class="paradigm-foot">
+              <div class="paradigm-io" data-i18n="taskA.io">Source Video + Text Instruction</div>
+              <button class="paradigm-jump" type="button" data-jump-gallery="task_a">
+                <span data-i18n="ui.viewDemos">Demos</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
           </div>
 
           <div class="paradigm-col col-b">
@@ -208,7 +219,13 @@
             </div>
             <h3 data-i18n="taskB.title">Background-Image Conditioned</h3>
             <p data-i18n="taskB.desc">Grounds foreground subjects into 1–3 target background photographs with coherent camera perspective, ambient lighting, and contact shadows.</p>
-            <div class="paradigm-io" data-i18n="taskB.io">Source Video + Instruction + 1–3 BG Images</div>
+            <div class="paradigm-foot">
+              <div class="paradigm-io" data-i18n="taskB.io">Source Video + Instruction + 1–3 BG Images</div>
+              <button class="paradigm-jump" type="button" data-jump-gallery="task_b">
+                <span data-i18n="ui.viewDemos">Demos</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
           </div>
 
           <div class="paradigm-col col-c">
@@ -218,7 +235,13 @@
             </div>
             <h3 data-i18n="taskC.title">Reference-Frame Propagation</h3>
             <p data-i18n="taskC.desc">Propagates 1–3 edited full frames cleanly across the shot via learnable subframe anchor embeddings inside compressed VAE temporal groups.</p>
-            <div class="paradigm-io" data-i18n="taskC.io">Source Video + Instruction + 1–3 Edited Frames</div>
+            <div class="paradigm-foot">
+              <div class="paradigm-io" data-i18n="taskC.io">Source Video + Instruction + 1–3 Edited Frames</div>
+              <button class="paradigm-jump" type="button" data-jump-gallery="task_c">
+                <span data-i18n="ui.viewDemos">Demos</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -226,9 +249,12 @@
         <figure class="figure-block reveal">
           <button class="zoom-btn" type="button" data-zoom-src="assets/figures/teaser.svg" data-zoom-cap-key="fig1.cap">
             <div class="plate">
-              <img src="assets/figures/teaser.svg" alt="MoBack Tasks A, B, and C Overview" loading="lazy">
+              <img src="assets/figures/teaser.svg" alt="MoBack Tasks A, B, and C Overview" width="1760" height="1022" loading="lazy">
             </div>
-            <span class="zoom-label" data-i18n="ui.enlarge">Click to enlarge</span>
+            <span class="zoom-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              <span data-i18n="ui.enlarge">Click to enlarge</span>
+            </span>
           </button>
           <figcaption class="fig-cap" data-i18n-html="fig1.cap">
             <strong>Figure 1.</strong> MoBack unifies video background replacement across Task A (text), Task B (background image), and Task C (edited reference frames) inside one end-to-end model—preserving foreground identity and motion while adapting illumination to the target scene.
@@ -242,7 +268,7 @@
       <div class="container container-wide">
         <div class="section-head split reveal">
           <div>
-            <span class="sec-index">02</span>
+            <span class="sec-index"><span class="sec-num">02</span><span class="sec-kicker-text" data-i18n="sec.gallery">Visual Gallery</span></span>
             <h2 data-i18n="gallery.title">Visual Results Across Guidance Modes</h2>
             <p class="sec-sub" data-i18n="gallery.desc">Unseen classic feature-film clips and real-world live-action production footage across Task A, Task B, and Task C.</p>
           </div>
@@ -272,6 +298,7 @@
               <div id="stageColHeader" class="col-bar col-bar-top"></div>
               <video id="stageVideo" class="auto-loop-video clean-video" muted loop playsinline preload="metadata"></video>
             </div>
+            <div class="stage-progress-track" aria-hidden="true"><span id="stageProgressFill"></span></div>
           </div>
 
           <div class="stage-info-row">
@@ -315,7 +342,7 @@
     <section id="method" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <span class="sec-index">03</span>
+          <span class="sec-index"><span class="sec-num">03</span><span class="sec-kicker-text" data-i18n="sec.method">Methodology</span></span>
           <h2 data-i18n="method.title">Methodology &amp; Architecture</h2>
           <p class="sec-sub" data-i18n="method.desc">Bridging Qwen3-VL multimodal reasoning with Wan DiT via two-stage alignment, reference embeddings, and MoBack-Turbo distillation.</p>
         </div>
@@ -323,9 +350,12 @@
         <figure class="figure-block reveal">
           <button class="zoom-btn" type="button" data-zoom-src="assets/figures/moback_method.svg" data-zoom-cap-key="fig2.cap">
             <div class="plate">
-              <img src="assets/figures/moback_method.svg" alt="MoBack Method Architecture" loading="lazy">
+              <img src="assets/figures/moback_method.svg" alt="MoBack Method Architecture" width="1032" height="576" loading="lazy">
             </div>
-            <span class="zoom-label" data-i18n="ui.enlarge">Click to enlarge</span>
+            <span class="zoom-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              <span data-i18n="ui.enlarge">Click to enlarge</span>
+            </span>
           </button>
           <figcaption class="fig-cap" data-i18n-html="fig2.cap">
             <strong>Figure 2.</strong> <strong>(a) Overview:</strong> Qwen3-VL interacts with learnable queries and an MLP connector to condition Wan DiT via cross-attention, while reference, source, and target latents are concatenated with frame-aligned 3D RoPE. <strong>(b) Vision-based KD:</strong> Aligns MLLM queries with the frozen umT5 velocity field. <strong>(c) Reference embeddings:</strong> Adds <em>E</em><sub>r</sub> and <em>E</em><sub>s</sub> to reference tokens.
@@ -376,6 +406,7 @@
               <div id="t2vColHeader" class="col-bar col-bar-top cols-3"></div>
               <video id="t2vVideo" class="auto-loop-video clean-video" muted loop playsinline preload="metadata"></video>
             </div>
+            <div class="stage-progress-track" aria-hidden="true"><span id="t2vProgressFill"></span></div>
           </div>
 
           <div class="t2v-note-row">
@@ -389,7 +420,7 @@
     <section id="dataset" class="section section-surface">
       <div class="container">
         <div class="section-head reveal">
-          <span class="sec-index">04</span>
+          <span class="sec-index"><span class="sec-num">04</span><span class="sec-kicker-text" data-i18n="sec.dataset">Dataset</span></span>
           <h2 data-i18n="dataset.title">MoBack-100K &amp; MoBack-Bench</h2>
           <p class="sec-sub" data-i18n="dataset.desc">105,191 curated source–target video pairs integrating Unreal Engine renderings, real green/blue-screen production shots, and semi-synthetic film clips.</p>
         </div>
@@ -397,19 +428,19 @@
         <!-- Clean Light Dataset KPI Cards + Composition Bar -->
         <div class="data-overview reveal">
           <div class="data-nums">
-            <div class="data-num-item">
+            <div class="data-num-item dn-blue">
               <strong class="tone-blue">105,191</strong>
               <span data-i18n="kpi.pairs">Total Source–Target Pairs</span>
             </div>
-            <div class="data-num-item">
+            <div class="data-num-item dn-orange">
               <strong class="tone-orange">41,235</strong>
               <span data-i18n="kpi.taskb">Task B Pairs (+BG Image)</span>
             </div>
-            <div class="data-num-item">
-              <strong class="tone-blue">3 Sources</strong>
+            <div class="data-num-item dn-blue">
+              <strong class="tone-blue" data-i18n="kpi.sourcesVal">3 Sources</strong>
               <span data-i18n="kpi.sources">UE · Real Production · Semi-Synthetic</span>
             </div>
-            <div class="data-num-item">
+            <div class="data-num-item dn-orange">
               <strong class="tone-orange">150</strong>
               <span data-i18n="kpi.bench">MoBack-Bench Test Pairs</span>
             </div>
@@ -432,9 +463,12 @@
         <figure class="figure-block reveal">
           <button class="zoom-btn" type="button" data-zoom-src="assets/figures/moback_data.svg" data-zoom-cap-key="fig3.cap">
             <div class="plate">
-              <img src="assets/figures/moback_data.svg" alt="MoBack-100K Dataset Overview" loading="lazy">
+              <img src="assets/figures/moback_data.svg" alt="MoBack-100K Dataset Overview" width="1195" height="554" loading="lazy">
             </div>
-            <span class="zoom-label" data-i18n="ui.enlarge">Click to enlarge</span>
+            <span class="zoom-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              <span data-i18n="ui.enlarge">Click to enlarge</span>
+            </span>
           </button>
           <figcaption class="fig-cap" data-i18n-html="fig3.cap">
             <strong>Figure 3.</strong> Composition of <strong>MoBack-100K</strong> across Unreal Engine renderings (30,875), real production pairs (3,844), and semi-synthetic pairs (70,472), spanning diverse camera motions and lighting attributes.
@@ -447,7 +481,7 @@
     <section id="results" class="section">
       <div class="container container-wide">
         <div class="section-head reveal">
-          <span class="sec-index">05</span>
+          <span class="sec-index"><span class="sec-num">05</span><span class="sec-kicker-text" data-i18n="sec.benchmarks">Benchmarks</span></span>
           <h2 data-i18n="eval.title">Benchmarks &amp; Comparisons</h2>
           <p class="sec-sub" data-i18n="eval.desc">Evaluated against recent academic and commercial video editing models on MoBack-Bench and OpenVE-Bench.</p>
         </div>
@@ -486,12 +520,15 @@
         </div>
 
         <!-- Qualitative Figure 4 -->
-        <figure class="figure-block reveal" style="margin-top: 56px;">
+        <figure class="figure-block reveal" style="margin-top: 52px;">
           <button class="zoom-btn" type="button" data-zoom-src="assets/figures/moback_qualitative.svg" data-zoom-cap-key="fig4.cap">
             <div class="plate">
-              <img src="assets/figures/moback_qualitative.svg" alt="Qualitative Comparisons on MoBack-Bench" loading="lazy">
+              <img src="assets/figures/moback_qualitative.svg" alt="Qualitative Comparisons on MoBack-Bench" width="495" height="231" loading="lazy">
             </div>
-            <span class="zoom-label" data-i18n="ui.enlarge">Click to enlarge</span>
+            <span class="zoom-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              <span data-i18n="ui.enlarge">Click to enlarge</span>
+            </span>
           </button>
           <figcaption class="fig-cap" data-i18n-html="fig4.cap">
             <strong>Figure 4.</strong> Qualitative comparisons on MoBack-Bench for Task A (top), Task B (middle), and Task C (bottom), illustrating coherent foreground relighting and accurate reference propagation.
@@ -532,6 +569,7 @@
               <video id="baseVideo" class="auto-loop-video clean-video" muted loop playsinline preload="metadata"></video>
               <div id="baseColBottom" class="col-bar col-bar-bottom"></div>
             </div>
+            <div class="stage-progress-track" aria-hidden="true"><span id="baseProgressFill"></span></div>
           </div>
 
           <div class="base-caption-row">
@@ -547,7 +585,7 @@
     <section id="bibtex" class="section section-surface">
       <div class="container">
         <div class="section-head reveal">
-          <span class="sec-index">06</span>
+          <span class="sec-index"><span class="sec-num">06</span><span class="sec-kicker-text" data-i18n="sec.cite">Citation</span></span>
           <h2 data-i18n="cite.title">Citation</h2>
           <p class="sec-sub" data-i18n="cite.desc">If MoBack is useful in your research or production workflow, please consider citing our work.</p>
         </div>
