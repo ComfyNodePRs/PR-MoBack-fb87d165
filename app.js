@@ -379,10 +379,10 @@ const T2V_CASES = [
 const CHAPTERS = [
   { t: 0, ts: "00:00", en: "Opening", zh: "开场混剪" },
   { t: 16, ts: "00:16", en: "Text Guidance", zh: "文本引导" },
-  { t: 31, ts: "00:31", en: "BG Image", zh: "背景图引导" },
-  { t: 35, ts: "00:35", en: "Keyframes", zh: "关键帧引导" },
-  { t: 43, ts: "00:43", en: "Comparison", zh: "方法对比" },
-  { t: 48, ts: "00:48", en: "Many Worlds", zh: "一镜多境" }
+  { t: 26, ts: "00:26", en: "BG Image", zh: "背景图引导" },
+  { t: 32, ts: "00:32", en: "Keyframes", zh: "关键帧引导" },
+  { t: 40, ts: "00:40", en: "Comparison", zh: "方法对比" },
+  { t: 45, ts: "00:45", en: "Many Worlds", zh: "一镜多境" }
 ];
 
 const TABLES = {
@@ -928,7 +928,7 @@ function setupHeroCinema() {
   const fill = document.getElementById("promoFill");
   const ticks = document.getElementById("promoTicks");
 
-  const TOTAL_FALLBACK = 74;
+  const TOTAL_FALLBACK = 75;
 
   ticks.innerHTML = "";
   CHAPTERS.slice(1).forEach((ch) => {
