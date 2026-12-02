@@ -564,6 +564,7 @@ const I18N = {
     "nav.benchmarks": "Benchmarks",
     "nav.cite": "Citation",
 
+    "hero.badge": "Open-Source Release · Code & Weights Available",
     "hero.title": "End-to-End Video Background Replacement with Versatile Guidance",
     "hero.subtitle": "Unified text, background-image, and reference-frame conditioning in a single MLLM-to-DiT framework—preserving foreground performance while harmonizing illumination.",
     "hero.team": "MoBack Research Team",
@@ -577,6 +578,7 @@ const I18N = {
     "cta.gallery": "Gallery",
     "tag.soon": "Soon",
 
+    "cinema.unmute": "Enable Sound",
     "cinema.showTitle": "Show Title",
     "cinema.focus": "Cinema View",
     "cinema.exitFocus": "Show Title",
@@ -665,6 +667,7 @@ const I18N = {
     "nav.benchmarks": "评测对比",
     "nav.cite": "学术引用",
 
+    "hero.badge": "开源发布 · 代码与权重现已开放下载",
     "hero.title": "支持多模态灵活引导的端到端视频背景替换模型",
     "hero.subtitle": "在单一 MLLM–DiT 端到端架构中统一融合文本指令、背景参考图与编辑关键帧——完整保留前景表演的同时实现自然重打光。",
     "hero.team": "MoBack 研究团队",
@@ -678,6 +681,7 @@ const I18N = {
     "cta.gallery": "效果画廊",
     "tag.soon": "即将发布",
 
+    "cinema.unmute": "开启声音",
     "cinema.showTitle": "显示标题",
     "cinema.focus": "纯净影院",
     "cinema.exitFocus": "显示标题",
@@ -766,7 +770,7 @@ const I18N = {
 
 const state = {
   lang: "en",
-  theme: "dark",
+  theme: "light",
   cinemaFocus: false,
   galleryGroup: "film",
   galleryIndex: 0,
@@ -844,15 +848,9 @@ function playIfVisible(videoEl) {
    Theme & Bilingual i18n
    ========================================================================== */
 
-function applyTheme(theme) {
-  state.theme = theme === "light" ? "light" : "dark";
-  document.documentElement.dataset.theme = state.theme;
-  safeSet("moback_theme_v3", state.theme);
-}
-
-function syncCinemaFocusLabel() {
-  const btn = document.getElementById("cinemaFocusToggle");
-  if (btn) btn.textContent = state.cinemaFocus ? t("cinema.exitFocus") : t("cinema.focus");
+function applyTheme() {
+  state.theme = "light";
+  document.documentElement.dataset.theme = "light";
 }
 
 function applyLanguage() {
@@ -862,7 +860,6 @@ function applyLanguage() {
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
 
-  syncCinemaFocusLabel();
   renderChapters();
   renderGalleryTabs();
   renderGalleryContent();
@@ -918,8 +915,7 @@ function setupHeroCinema() {
   const heroCinema = document.getElementById("promo-demo");
   const vid = document.getElementById("promoVideo");
   const watchSoundBtn = document.getElementById("watchSoundBtn");
-  const focusToggle = document.getElementById("cinemaFocusToggle");
-  const exitCinemaBtn = document.getElementById("exitCinemaBtn");
+  const soundPill = document.getElementById("promoSoundPill");
   const playBtn = document.getElementById("promoPlayBtn");
   const muteBtn = document.getElementById("promoMuteBtn");
   const fsBtn = document.getElementById("promoFsBtn");
@@ -941,6 +937,7 @@ function setupHeroCinema() {
   const syncButtons = () => {
     playBtn.classList.toggle("is-playing", !vid.paused && !vid.ended);
     muteBtn.classList.toggle("is-muted", vid.muted);
+    if (soundPill) soundPill.classList.toggle("is-hidden", !vid.muted);
   };
 
   const syncProgress = () => {
@@ -953,24 +950,25 @@ function setupHeroCinema() {
     updateChapterHighlight(cur);
   };
 
-  watchSoundBtn.addEventListener("click", () => {
-    setCinemaFocus(true);
-    vid.muted = false;
-    vid.currentTime = 0;
-    vid.play().catch(() => {});
-    syncButtons();
-  });
+  if (watchSoundBtn) {
+    watchSoundBtn.addEventListener("click", () => {
+      heroCinema.scrollIntoView({ behavior: "smooth", block: "center" });
+      vid.muted = false;
+      vid.currentTime = 0;
+      vid.play().catch(() => {});
+      syncButtons();
+    });
+  }
 
-  focusToggle.addEventListener("click", () => setCinemaFocus(!state.cinemaFocus));
-
-  exitCinemaBtn.addEventListener("click", () => {
-    setCinemaFocus(false);
-    vid.muted = true;
-    syncButtons();
-  });
+  if (soundPill) {
+    soundPill.addEventListener("click", () => {
+      vid.muted = false;
+      vid.play().catch(() => {});
+      syncButtons();
+    });
+  }
 
   vid.addEventListener("click", () => {
-    if (!state.cinemaFocus) return;
     if (vid.paused) vid.play().catch(() => {});
     else vid.pause();
   });
@@ -989,7 +987,6 @@ function setupHeroCinema() {
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(() => {});
     } else if (heroCinema.requestFullscreen) {
-      setCinemaFocus(true);
       heroCinema.requestFullscreen().catch(() => {});
     } else if (vid.webkitEnterFullscreen) {
       vid.webkitEnterFullscreen();
@@ -1516,16 +1513,10 @@ function setupScrollEffects() {
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const savedTheme = safeGet("moback_theme_v3");
   const savedLang = safeGet("moback_lang");
-  if (savedTheme === "dark" || savedTheme === "light") state.theme = savedTheme;
   if (savedLang === "zh" || savedLang === "en") state.lang = savedLang;
 
-  applyTheme(state.theme);
-
-  document.getElementById("themeToggle").addEventListener("click", () => {
-    applyTheme(state.theme === "dark" ? "light" : "dark");
-  });
+  applyTheme();
 
   document.getElementById("langToggle").addEventListener("click", () => {
     state.lang = state.lang === "en" ? "zh" : "en";

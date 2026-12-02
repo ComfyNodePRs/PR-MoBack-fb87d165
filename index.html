@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,12 +8,12 @@
   <link rel="icon" type="image/png" href="assets/brand/MoBack-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Minimal Translucent Navigation -->
+  <!-- Clean Frosted Light Navigation -->
   <header class="navbar" id="navbar">
     <div class="container container-wide nav-inner">
       <a class="nav-brand" href="#top" aria-label="MoBack Home">
@@ -31,128 +31,130 @@
       </nav>
 
       <div class="nav-actions">
+        <a class="nav-gh-link" href="https://github.com/Orange-3DV-Team/MoBack" target="_blank" rel="noopener" aria-label="GitHub repository">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+          <span>GitHub</span>
+        </a>
         <button id="langToggle" class="nav-btn" type="button" aria-label="Switch language">中文</button>
-        <button id="themeToggle" class="nav-icon-btn" type="button" aria-label="Toggle Light / Dark theme" title="Light / Dark">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 00 · Full-Bleed Cinema Hero (VACE-Inspired Immersive Video Stage) -->
+    <!-- 00 · Sunlit Editorial Hero + Unobstructed Cinema Showcase -->
     <section id="top" class="hero">
-      <div id="promo-demo" class="hero-cinema" data-cinema-focus="false">
-        <video id="promoVideo" class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/videos/promo-poster.jpg">
-          <source src="assets/videos/MoBack-project-film.mp4" type="video/mp4">
-        </video>
+      <div class="hero-ambient" aria-hidden="true"></div>
 
-        <!-- Refined Cinematic Scrim & Subtle Blue-Orange Edge Atmosphere -->
-        <div class="hero-scrim" aria-hidden="true"></div>
-        <div class="hero-aura" aria-hidden="true"></div>
+      <!-- Airy Light Editorial Lockup -->
+      <div class="hero-header">
+        <div class="container container-wide hero-content">
+          <div class="hero-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">Open-Source Release · Code &amp; Weights Available</span>
+          </div>
 
-        <!-- Exit Cinema Focus Button (visible only in pure screening mode) -->
-        <button id="exitCinemaBtn" class="exit-cinema-btn" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          <span data-i18n="cinema.showTitle">Show Title</span>
-        </button>
+          <div class="hero-brand-row">
+            <img src="assets/brand/MoBack-icon.png" alt="MoBack Emblem" width="48" height="34">
+            <span class="wordmark hero-wordmark"><span class="wm-mo">Mo</span><span class="wm-back">Back</span></span>
+          </div>
 
-        <!-- Clean Academic Hero Overlay -->
-        <div class="hero-overlay">
-          <div class="container hero-content">
-            <div class="hero-brand-row">
-              <img src="assets/brand/MoBack-icon.png" alt="MoBack Emblem" width="44" height="32">
-              <span class="wordmark hero-wordmark"><span class="wm-mo">Mo</span><span class="wm-back">Back</span></span>
-            </div>
+          <h1 class="hero-title" data-i18n="hero.title">
+            End-to-End Video Background Replacement with Versatile Guidance
+          </h1>
 
-            <h1 class="hero-title" data-i18n="hero.title">
-              End-to-End Video Background Replacement with Versatile Guidance
-            </h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Unified text, background-image, and reference-frame conditioning in a single MLLM-to-DiT framework—preserving foreground performance while harmonizing illumination.
+          </p>
 
-            <p class="hero-subtitle" data-i18n="hero.subtitle">
-              Unified text, background-image, and reference-frame conditioning in a single MLLM-to-DiT framework—preserving foreground performance while harmonizing illumination.
-            </p>
+          <div class="hero-authors">
+            <strong data-i18n="hero.team">MoBack Research Team</strong>
+            <span class="sep" aria-hidden="true">·</span>
+            <span data-i18n="hero.affil">Authors &amp; affiliations will be updated upon arXiv publication</span>
+          </div>
 
-            <div class="hero-authors">
-              <strong data-i18n="hero.team">MoBack Research Team</strong>
-              <span class="sep" aria-hidden="true">·</span>
-              <span data-i18n="hero.affil">Authors &amp; affiliations will be updated upon arXiv publication</span>
-            </div>
-
-            <div class="hero-actions">
-              <button id="watchSoundBtn" class="action-pill primary" type="button">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-                <span data-i18n="cta.watchFilm">Watch Project Film</span>
-              </button>
-              <span class="action-pill muted-pill" aria-label="arXiv paper coming soon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                <span data-i18n="cta.paper">arXiv Paper</span>
-                <span class="soon-dot" data-i18n="tag.soon">Soon</span>
-              </span>
-              <a class="action-pill" href="https://github.com/Orange-3DV-Team/MoBack" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                <span data-i18n="cta.code">Code (GitHub)</span>
-              </a>
-              <a class="action-pill" href="https://huggingface.co/ShaoDingBao/MoBack-Turbo" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-                <span data-i18n="cta.hf">Hugging Face</span>
-              </a>
-              <a class="action-pill" href="https://www.modelscope.cn/models/lalaalla/MoBack-Turbo" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-                <span data-i18n="cta.modelscope">ModelScope</span>
-              </a>
-              <a class="action-pill" href="#gallery">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
-                <span data-i18n="cta.gallery">Gallery</span>
-              </a>
-              <a class="action-pill" href="#bibtex">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
-                <span>BibTeX</span>
-              </a>
-            </div>
+          <div class="hero-actions">
+            <button id="watchSoundBtn" class="action-pill primary" type="button">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              <span data-i18n="cta.watchFilm">Watch Project Film</span>
+            </button>
+            <a class="action-pill" href="https://github.com/Orange-3DV-Team/MoBack" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span data-i18n="cta.code">Code (GitHub)</span>
+            </a>
+            <a class="action-pill" href="https://huggingface.co/ShaoDingBao/MoBack-Turbo" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              <span data-i18n="cta.hf">Hugging Face</span>
+            </a>
+            <a class="action-pill" href="https://www.modelscope.cn/models/lalaalla/MoBack-Turbo" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              <span data-i18n="cta.modelscope">ModelScope</span>
+            </a>
+            <span class="action-pill muted-pill" aria-label="arXiv paper coming soon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span data-i18n="cta.paper">arXiv Paper</span>
+              <span class="soon-dot" data-i18n="tag.soon">Soon</span>
+            </span>
+            <a class="action-pill" href="#gallery">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+              <span data-i18n="cta.gallery">Gallery</span>
+            </a>
+            <a class="action-pill" href="#bibtex">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+              <span>BibTeX</span>
+            </a>
           </div>
         </div>
+      </div>
 
-        <!-- Integrated Bottom Cinema Scrubber & Chapter Dock -->
-        <div class="hero-dock">
-          <div class="scrubber-hit" id="promoScrubber" role="slider" aria-label="Project film timeline" aria-valuemin="0" aria-valuemax="75" aria-valuenow="0" tabindex="0">
-            <div class="scrubber-track">
-              <div class="scrubber-fill" id="promoFill"></div>
-              <div class="scrubber-ticks" id="promoTicks"></div>
-            </div>
+      <!-- Elevated Museum-Framed Cinema Stage (100% Unobstructed Video) -->
+      <div class="container container-wide hero-stage-wrap">
+        <div id="promo-demo" class="hero-cinema">
+          <div class="cinema-viewport">
+            <video id="promoVideo" class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/videos/promo-poster.jpg">
+              <source src="assets/videos/MoBack-project-film.mp4" type="video/mp4">
+            </video>
+
+            <!-- Subtle Sound Invitation Pill (hides automatically when unmuted) -->
+            <button id="promoSoundPill" class="sound-float-pill" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span data-i18n="cinema.unmute">Enable Sound</span>
+            </button>
           </div>
 
-          <div class="container container-wide dock-bar">
-            <div id="chapterRow" class="chapter-row" role="group" aria-label="Film chapters"></div>
+          <!-- Clean Light Control & Chapter Dock -->
+          <div class="hero-dock">
+            <div class="scrubber-hit" id="promoScrubber" role="slider" aria-label="Project film timeline" aria-valuemin="0" aria-valuemax="75" aria-valuenow="0" tabindex="0">
+              <div class="scrubber-track">
+                <div class="scrubber-fill" id="promoFill"></div>
+                <div class="scrubber-ticks" id="promoTicks"></div>
+              </div>
+            </div>
 
-            <div class="dock-controls">
-              <span id="promoTime" class="dock-time">00:00 / 01:15</span>
-              <button id="cinemaFocusToggle" class="dock-text-btn" type="button" data-i18n="cinema.focus">Cinema View</button>
-              <button id="promoPlayBtn" class="dock-icon-btn is-playing" type="button" aria-label="Play or pause">
-                <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-                <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-              </button>
-              <button id="promoMuteBtn" class="dock-icon-btn is-muted" type="button" aria-label="Mute or unmute">
-                <svg class="ic-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                <svg class="ic-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-              </button>
-              <button id="promoFsBtn" class="dock-icon-btn" type="button" aria-label="Fullscreen">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-              </button>
+            <div class="dock-bar">
+              <div id="chapterRow" class="chapter-row" role="group" aria-label="Film chapters"></div>
+
+              <div class="dock-controls">
+                <span id="promoTime" class="dock-time">00:00 / 01:15</span>
+                <button id="promoPlayBtn" class="dock-icon-btn is-playing" type="button" aria-label="Play or pause">
+                  <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                  <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                </button>
+                <button id="promoMuteBtn" class="dock-icon-btn is-muted" type="button" aria-label="Mute or unmute">
+                  <svg class="ic-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  <svg class="ic-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                </button>
+                <button id="promoFsBtn" class="dock-icon-btn" type="button" aria-label="Fullscreen">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Quiet Architectural Highlights Strip -->
-      <div class="key-strip">
-        <div class="container container-wide key-strip-grid">
+      <!-- Crisp Light Architectural Metric Cards -->
+      <div class="container container-wide key-strip-wrap">
+        <div class="key-strip-grid">
           <div class="key-metric">
             <span class="km-val tone-blue">3-in-1</span>
             <span class="km-lbl" data-i18n="strip.modes">Text · BG Image · Keyframes in One Model</span>
@@ -187,7 +189,7 @@
           </p>
         </div>
 
-        <!-- Clean 3-Column Paradigm Strip (Hairline Architectural Columns, Zero Box Clutter) -->
+        <!-- Clean Light 3-Card Paradigm Grid -->
         <div class="paradigm-grid reveal">
           <div class="paradigm-col col-a">
             <div class="paradigm-head">
@@ -235,7 +237,7 @@
       </div>
     </section>
 
-    <!-- 02 · Interactive Showcase Gallery (VACE-Style Clean Task Navigation & Wide Video Stage) -->
+    <!-- 02 · Interactive Showcase Gallery -->
     <section id="gallery" class="section section-surface">
       <div class="container container-wide">
         <div class="section-head split reveal">
@@ -256,7 +258,7 @@
           </div>
         </div>
 
-        <!-- Minimal Underline Tab Navigation -->
+        <!-- Clean Underline Tab Navigation -->
         <div id="galleryTabs" class="line-tabs reveal" role="tablist" aria-label="Result categories"></div>
 
         <!-- Focus Stage -->
@@ -292,15 +294,15 @@
                 <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
               </button>
               <button id="stagePrevBtn" class="circle-btn" type="button" aria-label="Previous clip">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
               </button>
               <button id="stageNextBtn" class="circle-btn" type="button" aria-label="Next clip">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
             </div>
           </div>
 
-          <!-- Clean Uncropped Panoramic Selector Strip -->
+          <!-- Panoramic Light Selector Strip -->
           <div id="thumbGrid" class="strip-grid" role="list"></div>
         </div>
 
@@ -330,7 +332,7 @@
           </figcaption>
         </figure>
 
-        <!-- Clean 3-Stage Architectural Pillars -->
+        <!-- Clean 3-Stage Architectural Cards -->
         <div class="pillars-grid reveal">
           <div class="pillar p-blue">
             <span class="pillar-meta" data-i18n="step1.tag">Stage 1 · MLLM–DiT Alignment</span>
@@ -392,7 +394,7 @@
           <p class="sec-sub" data-i18n="dataset.desc">105,191 curated source–target video pairs integrating Unreal Engine renderings, real green/blue-screen production shots, and semi-synthetic film clips.</p>
         </div>
 
-        <!-- Clean Typographic Dataset Stats + Thin Composition Bar -->
+        <!-- Clean Light Dataset KPI Cards + Composition Bar -->
         <div class="data-overview reveal">
           <div class="data-nums">
             <div class="data-num-item">
@@ -413,7 +415,7 @@
             </div>
           </div>
 
-          <div class="comp-bar-wrap">
+          <div class="comp-bar-card">
             <div class="comp-bar" aria-label="Dataset source breakdown">
               <span class="cb-semi" style="width: 67%"></span>
               <span class="cb-ue" style="width: 29.3%"></span>
@@ -469,14 +471,16 @@
             </details>
           </div>
 
-          <!-- Clean Hairline-Divided Dynamic Advantage Row -->
+          <!-- Clean Light Dynamic Advantage Row -->
           <div id="benchHighlights" class="adv-strip" aria-live="polite"></div>
 
-          <div class="table-wrap">
-            <table class="acad-table">
-              <thead id="benchHead"></thead>
-              <tbody id="benchBody"></tbody>
-            </table>
+          <div class="table-card">
+            <div class="table-wrap">
+              <table class="acad-table">
+                <thead id="benchHead"></thead>
+                <tbody id="benchBody"></tbody>
+              </table>
+            </div>
           </div>
           <p id="tableNote" class="table-caption"></p>
         </div>
@@ -508,10 +512,10 @@
                 <button class="spd-btn active" type="button" data-speed-target="baseVideo" data-rate="1">1×</button>
               </div>
               <button id="basePrevBtn" class="circle-btn" type="button" aria-label="Previous baseline">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
               </button>
               <button id="baseNextBtn" class="circle-btn" type="button" aria-label="Next baseline">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
             </div>
           </div>
@@ -568,7 +572,7 @@
     </section>
   </main>
 
-  <!-- Minimal Studio Footer -->
+  <!-- Airy Studio Footer -->
   <footer class="footer">
     <div class="container container-wide footer-inner">
       <div class="footer-left">
