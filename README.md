@@ -197,9 +197,14 @@ Both `infer.py` and `infer_t2v.py` support composable offloading flags with iden
 
 ## ComfyUI
 
-Native ComfyUI nodes (tested on **ComfyUI 0.23.0**) using ComfyUI's built-in `VIDEO` type:
+Native ComfyUI nodes (tested on **ComfyUI 0.23.0**) using ComfyUI's built-in `VIDEO` type. Install directly into `ComfyUI/custom_nodes/` (or via **ComfyUI-Manager** once listed), or link with an isolated `.venv`:
 
 ```bash
+# Direct install into ComfyUI/custom_nodes/
+git clone https://github.com/Orange-3DV-Team/MoBack.git /path/to/ComfyUI/custom_nodes/MoBack
+pip install -r /path/to/ComfyUI/custom_nodes/MoBack/requirements.txt
+
+# Or keep an isolated Turbo environment
 ln -s /path/to/MoBack/comfyui /path/to/ComfyUI/custom_nodes/MoBack-Turbo
 cd /path/to/ComfyUI && MOBACK_TURBO_PYTHON=/path/to/MoBack/.venv/bin/python python main.py
 ```

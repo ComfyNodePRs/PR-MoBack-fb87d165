@@ -4,7 +4,19 @@ Connect **Load Video → MoBack-Turbo Video Edit → Save Video**, then connect 
 
 ## Install
 
-Use a Linux ComfyUI installation with the built-in Load Video and Save Video nodes. The integration was tested with ComfyUI 0.23.0. Install the [Turbo inference environment](../README.md#installation) in a separate environment. Link just this node directory into ComfyUI and start the server with the Turbo Python selected.
+Use a Linux ComfyUI installation with a CUDA/BF16 GPU and the built-in Load Video and Save Video nodes (tested with ComfyUI 0.23.0).
+
+**Option A — Clone directly into `custom_nodes/` (or install via ComfyUI-Manager):**
+
+```bash
+cd /path/to/ComfyUI/custom_nodes
+git clone https://github.com/Orange-3DV-Team/MoBack.git
+pip install -r MoBack/requirements.txt
+```
+
+**Option B — Separate Turbo virtual environment (keeps ComfyUI's Python untouched):**
+
+Install the [Turbo inference environment](../README.md#installation) in a separate environment, link the `comfyui/` folder (or the repository root) into `ComfyUI/custom_nodes/`, and start ComfyUI with `MOBACK_TURBO_PYTHON` pointing to the Turbo Python:
 
 ```bash
 ln -s /path/to/MoBack/comfyui /path/to/ComfyUI/custom_nodes/MoBack-Turbo
@@ -12,7 +24,7 @@ cd /path/to/ComfyUI
 MOBACK_TURBO_PYTHON=/path/to/turbo-env/bin/python python main.py
 ```
 
-The `python` before `main.py` is ComfyUI's Python. If `MOBACK_TURBO_PYTHON` is unset, the node looks for `.venv/bin/python` in the MoBack-Turbo checkout, then uses ComfyUI's Python. Each edit starts a worker on ComfyUI's selected CUDA GPU and loads the weights for that run. ComfyUI can release its managed GPU models before sampling and interrupt an active worker.
+The `python` before `main.py` is ComfyUI's Python. If `MOBACK_TURBO_PYTHON` is unset, the node looks for `.venv/bin/python` in the MoBack checkout, then falls back to ComfyUI's Python. Each edit starts a worker on ComfyUI's selected CUDA GPU and loads the weights for that run. ComfyUI can release its managed GPU models before sampling and interrupt an active worker.
 
 Put the following weights in the ComfyUI model directories, or link their existing local paths there. Keep the Turbo adapters inside the bundle.
 
