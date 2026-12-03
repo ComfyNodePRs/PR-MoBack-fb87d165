@@ -6,7 +6,7 @@
 
 <p>
   <a href="https://orange-3dv-team.github.io/MoBack/"><img src="https://img.shields.io/badge/Project%20Page-MoBack-2C78FF?style=flat-square" alt="Project Page"></a>
-  <img src="https://img.shields.io/badge/arXiv-Coming%20Soon-B31B1B?style=flat-square&logo=arxiv&logoColor=white" alt="arXiv Coming Soon">
+  <a href="https://arxiv.org/abs/2612.03507"><img src="https://img.shields.io/badge/arXiv-2612.03507-B31B1B?style=flat-square&logo=arxiv&logoColor=white" alt="arXiv:2612.03507"></a>
   <a href="https://huggingface.co/ShaoDingBao/MoBack-Turbo"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-MoBack--Turbo-FFD21E?style=flat-square" alt="Hugging Face: MoBack-Turbo"></a>
   <a href="https://www.modelscope.cn/models/lalaalla/MoBack-Turbo"><img src="https://img.shields.io/badge/%F0%9F%A4%96%20ModelScope-MoBack--Turbo-624AFF?style=flat-square" alt="ModelScope: MoBack-Turbo"></a>
   <a href="comfyui/README.md"><img src="https://img.shields.io/badge/ComfyUI-Supported-2C78FF?style=flat-square" alt="ComfyUI Supported"></a>
@@ -34,7 +34,8 @@
 
 ## News
 
-- **[2026-12-01]** Open-sourced **MoBack-Turbo** — 4-step background replacement code, pretrained weights on [Hugging Face](https://huggingface.co/ShaoDingBao/MoBack-Turbo) & [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo), [Project Page](https://orange-3dv-team.github.io/MoBack/), and native [ComfyUI](comfyui/README.md) nodes *(arXiv technical report coming soon)*.
+- **[2026-12-02]** Released the technical report on [arXiv (2612.03507)](https://arxiv.org/abs/2612.03507)!
+- **[2026-12-01]** Open-sourced **MoBack-Turbo** — 4-step background replacement code, pretrained weights on [Hugging Face](https://huggingface.co/ShaoDingBao/MoBack-Turbo) & [ModelScope](https://www.modelscope.cn/models/lalaalla/MoBack-Turbo), [Project Page](https://orange-3dv-team.github.io/MoBack/), and native [ComfyUI](comfyui/README.md) nodes.
 - **[2026-12-01]** Released the **Stage-1 Vision-based KD T2V conditioner** (`stage1_t2v/`, `845 MB`, VBench **82.61**) and standalone T2V pipeline (`infer_t2v.py`) for native `Wan2.2-T2V-A14B`.
 - **[2026-12-01]** Major inference optimizations: fused Triton kernels (TMA block-sparse VSA, fused AdaLN/residual-norm, RMSNorm+RoPE+pack, channels-last 3D VAE), double-buffered async DiT block offloading (`--offload-dit` / `--low-vram`), and one-sentence AI agent deployment ([`AGENTS.md`](AGENTS.md)).
 
@@ -212,11 +213,15 @@ See **[comfyui/README.md](comfyui/README.md)** for weight placement and example 
 If you find MoBack useful in your research or applications, please consider citing:
 
 ```bibtex
-@article{moback2026,
-  title   = {MoBack: End-to-End Video Background Replacement with Versatile Guidance},
-  author  = {MoBack Authors},
-  journal = {arXiv preprint},
-  year    = {2026}
+@article{shao2026moback,
+  title         = {MoBack: End-to-End Video Background Replacement with Versatile Guidance},
+  author        = {Dingbao Shao and Bojun Xiong and Shuai Huang and Jiawei Lu and Jun Liang and Ying Tai and Yunlong Feng and Zili Yi and Jing Li},
+  journal       = {arXiv preprint arXiv:2612.03507},
+  year          = {2026},
+  eprint        = {2612.03507},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.03507}
 }
 ```
 
