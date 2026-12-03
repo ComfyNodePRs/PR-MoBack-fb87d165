@@ -26,6 +26,6 @@ Documentation = "https://github.com/Orange-3DV-Team/MoBack/blob/main/comfyui/REA
 "Bug Tracker" = "https://github.com/Orange-3DV-Team/MoBack/issues"
 
 [tool.comfy]
-PublisherId = "orange-3dv-team"
+PublisherId = "shaodingbao"
 DisplayName = "MoBack-Turbo"
 Icon = "https://orange-3dv-team.github.io/MoBack/assets/brand/MoBack-icon.png"
