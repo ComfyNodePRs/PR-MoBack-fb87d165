@@ -4,8 +4,132 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MoBack: End-to-End Video Background Replacement with Versatile Guidance</title>
-  <meta name="description" content="MoBack: End-to-End Video Background Replacement with Versatile Guidance. Unified text, background-image, and keyframe conditioning with MLLM-to-DiT alignment and MoBack-Turbo.">
+  <meta name="description" content="MoBack & MoBack-Turbo (arXiv:2612.03507): End-to-end video background replacement unifying text, background images, and edited keyframes via Qwen3-VL & Wan2.2 DiT, with 4-step distillation and ComfyUI nodes.">
+  <meta name="keywords" content="MoBack, MoBack-Turbo, Video Background Replacement, Video Editing, Video Relighting, Wan2.2, Qwen3-VL, Diffusion Transformer, MLLM, ComfyUI, arXiv:2612.03507, Orange-3DV-Team">
+  <meta name="author" content="Dingbao Shao, Bojun Xiong, Shuai Huang, Jiawei Lu, Jun Liang, Ying Tai, Yunlong Feng, Zili Yi, Jing Li">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#2C78FF">
+  <link rel="canonical" href="https://orange-3dv-team.github.io/MoBack/">
   <link rel="icon" type="image/png" href="assets/brand/MoBack-icon.png">
+  <link rel="apple-touch-icon" href="assets/brand/MoBack-icon.png">
+
+  <!-- Open Graph / Social Sharing Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MoBack">
+  <meta property="og:title" content="MoBack: End-to-End Video Background Replacement with Versatile Guidance">
+  <meta property="og:description" content="Unified end-to-end video background replacement via text, background image, or keyframes (Wan2.2 + Qwen3-VL). 4-step MoBack-Turbo, 24GB VRAM, ComfyUI nodes & open weights (arXiv:2612.03507).">
+  <meta property="og:url" content="https://orange-3dv-team.github.io/MoBack/">
+  <meta property="og:image" content="https://orange-3dv-team.github.io/MoBack/assets/brand/og-card.jpg">
+  <meta property="og:image:secure_url" content="https://orange-3dv-team.github.io/MoBack/assets/brand/og-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MoBack: End-to-End Video Background Replacement across Task A (Text), Task B (Background Image), and Task C (Keyframes)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MoBack: End-to-End Video Background Replacement with Versatile Guidance">
+  <meta name="twitter:description" content="Unified end-to-end video background replacement via text, background image, or keyframes (Wan2.2 + Qwen3-VL). 4-step MoBack-Turbo, ComfyUI nodes & open weights (arXiv:2612.03507).">
+  <meta name="twitter:image" content="https://orange-3dv-team.github.io/MoBack/assets/brand/og-card.jpg">
+  <meta name="twitter:image:alt" content="MoBack: End-to-End Video Background Replacement with Versatile Guidance">
+
+  <!-- Google Scholar / Academic Citation Metadata -->
+  <meta name="citation_title" content="MoBack: End-to-End Video Background Replacement with Versatile Guidance">
+  <meta name="citation_author" content="Shao, Dingbao">
+  <meta name="citation_author" content="Xiong, Bojun">
+  <meta name="citation_author" content="Huang, Shuai">
+  <meta name="citation_author" content="Lu, Jiawei">
+  <meta name="citation_author" content="Liang, Jun">
+  <meta name="citation_author" content="Tai, Ying">
+  <meta name="citation_author" content="Feng, Yunlong">
+  <meta name="citation_author" content="Yi, Zili">
+  <meta name="citation_author" content="Li, Jing">
+  <meta name="citation_publication_date" content="2026/12/02">
+  <meta name="citation_online_date" content="2026/12/02">
+  <meta name="citation_arxiv_id" content="2612.03507">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.03507">
+  <meta name="citation_public_url" content="https://orange-3dv-team.github.io/MoBack/">
+
+  <!-- Structured Data (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ScholarlyArticle",
+        "@id": "https://orange-3dv-team.github.io/MoBack/#paper",
+        "headline": "MoBack: End-to-End Video Background Replacement with Versatile Guidance",
+        "name": "MoBack: End-to-End Video Background Replacement with Versatile Guidance",
+        "alternativeHeadline": "MoBack-Turbo: Unified Text, Background-Image, and Keyframe Video Background Replacement",
+        "description": "MoBack unifies textual instructions (Task A), background images (Task B), and edited reference frames (Task C) for end-to-end video background replacement and relighting using Qwen3-VL aligned with Wan2.2 DiT.",
+        "url": "https://orange-3dv-team.github.io/MoBack/",
+        "mainEntityOfPage": "https://orange-3dv-team.github.io/MoBack/",
+        "sameAs": [
+          "https://arxiv.org/abs/2612.03507",
+          "https://github.com/Orange-3DV-Team/MoBack",
+          "https://huggingface.co/ShaoDingBao/MoBack-Turbo",
+          "https://www.modelscope.cn/models/lalaalla/MoBack-Turbo"
+        ],
+        "identifier": "arXiv:2612.03507",
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-03",
+        "inLanguage": ["en", "zh-CN"],
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://orange-3dv-team.github.io/MoBack/assets/brand/og-card.jpg",
+          "width": 1200,
+          "height": 630
+        },
+        "author": [
+          { "@type": "Person", "name": "Dingbao Shao", "affiliation": ["Nanjing University", "Orange Team, Moku Lab, HUJING Digital Media & Entertainment Group"] },
+          { "@type": "Person", "name": "Bojun Xiong", "affiliation": "Orange Team, Moku Lab, HUJING Digital Media & Entertainment Group" },
+          { "@type": "Person", "name": "Shuai Huang", "affiliation": "Orange Team, Moku Lab, HUJING Digital Media & Entertainment Group" },
+          { "@type": "Person", "name": "Jiawei Lu", "affiliation": "Orange Team, Moku Lab, HUJING Digital Media & Entertainment Group" },
+          { "@type": "Person", "name": "Jun Liang", "affiliation": "Orange Team, Moku Lab, HUJING Digital Media & Entertainment Group" },
+          { "@type": "Person", "name": "Ying Tai", "affiliation": "Nanjing University" },
+          { "@type": "Person", "name": "Yunlong Feng" },
+          { "@type": "Person", "name": "Zili Yi", "affiliation": "Nanjing University" },
+          { "@type": "Person", "name": "Jing Li", "affiliation": "Orange Team, Moku Lab, HUJING Digital Media & Entertainment Group" }
+        ],
+        "keywords": "MoBack, MoBack-Turbo, Video Background Replacement, Video Editing, Wan2.2, Qwen3-VL, ComfyUI, Diffusion Transformer",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "encoding": {
+          "@type": "MediaObject",
+          "encodingFormat": "application/pdf",
+          "contentUrl": "https://arxiv.org/pdf/2612.03507"
+        }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://orange-3dv-team.github.io/MoBack/#code",
+        "name": "MoBack / MoBack-Turbo",
+        "description": "Open-source 4-step distilled video background replacement inference pipeline, custom Triton kernels, Stage-1 KD T2V conditioner, and native ComfyUI custom nodes.",
+        "url": "https://orange-3dv-team.github.io/MoBack/",
+        "codeRepository": "https://github.com/Orange-3DV-Team/MoBack",
+        "programmingLanguage": "Python",
+        "runtimePlatform": "PyTorch, CUDA, ComfyUI",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "sameAs": [
+          "https://huggingface.co/ShaoDingBao/MoBack-Turbo",
+          "https://www.modelscope.cn/models/lalaalla/MoBack-Turbo"
+        ]
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://orange-3dv-team.github.io/MoBack/#film",
+        "name": "MoBack Project Film — End-to-End Video Background Replacement",
+        "description": "Demonstration of MoBack across text-guided replacement (Task A), background-image conditioning (Task B), and edited reference-frame propagation (Task C).",
+        "thumbnailUrl": "https://orange-3dv-team.github.io/MoBack/assets/videos/promo-poster.jpg",
+        "contentUrl": "https://orange-3dv-team.github.io/MoBack/assets/videos/MoBack-project-film.mp4",
+        "uploadDate": "2026-12-02",
+        "duration": "PT1M15S"
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -51,7 +175,7 @@
         <div class="container container-wide hero-content">
           <div class="hero-kicker">
             <span class="kicker-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.badge">Open-Source Release · Code &amp; Weights Available</span>
+            <span data-i18n="hero.badge">arXiv:2612.03507 · Paper, Code &amp; Weights Available</span>
           </div>
 
           <div class="hero-brand-row">
@@ -68,9 +192,27 @@
           </p>
 
           <div class="hero-authors">
-            <strong data-i18n="hero.team">MoBack Research Team</strong>
-            <span class="sep" aria-hidden="true">·</span>
-            <span data-i18n="hero.affil">Authors &amp; affiliations will be updated upon arXiv publication</span>
+            <div class="author-list">
+              <span>Dingbao Shao<sup>1,2,*</sup></span>
+              <span>Bojun Xiong<sup>2,*,‡</sup></span>
+              <span>Shuai Huang<sup>2</sup></span>
+              <span>Jiawei Lu<sup>2</sup></span>
+              <span>Jun Liang<sup>2</sup></span>
+              <span>Ying Tai<sup>1</sup></span>
+              <span>Yunlong Feng<sup>3</sup></span>
+              <span>Zili Yi<sup>1,†</sup></span>
+              <span>Jing Li<sup>2</sup></span>
+            </div>
+            <div class="author-affils">
+              <span><sup>1</sup>Nanjing University</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span><sup>2</sup>Orange Team, Moku Lab, HUJING Digital Media &amp; Entertainment Group</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span><sup>3</sup>Independent Researcher</span>
+            </div>
+            <div class="author-notes" data-i18n="hero.notes">
+              * Equal contribution · ‡ Project leader · † Corresponding author
+            </div>
           </div>
 
           <div class="hero-actions">
@@ -78,6 +220,10 @@
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
               <span data-i18n="cta.watchFilm">Watch Project Film</span>
             </button>
+            <a class="action-pill" href="https://arxiv.org/abs/2612.03507" target="_blank" rel="noopener" title="arXiv:2612.03507">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span data-i18n="cta.paper">arXiv Paper</span>
+            </a>
             <a class="action-pill" href="https://github.com/Orange-3DV-Team/MoBack" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
               <span data-i18n="cta.code">Code (GitHub)</span>
@@ -90,11 +236,6 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
               <span data-i18n="cta.modelscope">ModelScope</span>
             </a>
-            <span class="action-pill muted-pill" aria-label="arXiv paper coming soon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              <span data-i18n="cta.paper">arXiv Paper</span>
-              <span class="soon-dot" data-i18n="tag.soon">Soon</span>
-            </span>
             <a class="action-pill" href="#gallery">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
               <span data-i18n="cta.gallery">Gallery</span>
@@ -598,11 +739,15 @@
                 <span data-i18n="ui.copy">Copy</span>
               </button>
             </div>
-            <pre><code id="bibtexCode">@article{moback2026,
-  title   = {MoBack: End-to-End Video Background Replacement with Versatile Guidance},
-  author  = {MoBack Authors},
-  journal = {arXiv preprint},
-  year    = {2026}
+            <pre><code id="bibtexCode">@article{shao2026moback,
+  title         = {MoBack: End-to-End Video Background Replacement with Versatile Guidance},
+  author        = {Dingbao Shao and Bojun Xiong and Shuai Huang and Jiawei Lu and Jun Liang and Ying Tai and Yunlong Feng and Zili Yi and Jing Li},
+  journal       = {arXiv preprint arXiv:2612.03507},
+  year          = {2026},
+  eprint        = {2612.03507},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.03507}
 }</code></pre>
           </div>
         </div>

@@ -400,13 +400,56 @@ code, pre { font-family: var(--font-mono); }
 
 .hero-authors {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px 0;
-  font-size: 0.85rem;
+  gap: 6px;
+  max-width: 860px;
+  margin: 0 auto 22px;
+  font-size: 0.86rem;
   color: var(--muted);
-  margin-bottom: 22px;
+  text-align: center;
+}
+
+.author-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.author-list sup,
+.author-affils sup {
+  font-size: 0.68em;
+  font-weight: 600;
+  color: var(--brand-blue, #2C78FF);
+  margin-left: 1px;
+}
+
+.author-affils {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px 0;
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.author-affils sup {
+  margin-left: 0;
+  margin-right: 3px;
+}
+
+.author-notes {
+  font-size: 0.76rem;
+  color: var(--muted);
+  opacity: 0.9;
 }
 
 .hero-authors strong {
@@ -2440,7 +2483,9 @@ button.action-pill:hover {
   .container,
   .container-wide { width: calc(100% - 28px); }
   .hero { padding: calc(var(--nav-h) + 20px) 0 36px; }
-  .hero-authors { flex-direction: column; gap: 3px; }
+  .hero-authors { gap: 5px; }
+  .author-list { gap: 3px 12px; font-size: 0.88rem; }
+  .author-affils { flex-direction: column; gap: 2px; font-size: 0.78rem; }
   .hero-authors .sep { display: none; }
   .hero-actions { gap: 7px; margin-bottom: 22px; }
   .action-pill { height: 35px; padding: 0 12px; font-size: 0.78rem; }

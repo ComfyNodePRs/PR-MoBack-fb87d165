@@ -569,11 +569,10 @@ const I18N = {
     "nav.benchmarks": "Benchmarks",
     "nav.cite": "Citation",
 
-    "hero.badge": "Open-Source Release · Code & Weights Available",
+    "hero.badge": "arXiv:2612.03507 · Paper, Code & Weights Available",
     "hero.title": "End-to-End Video Background Replacement with Versatile Guidance",
     "hero.subtitle": "Unified text, background-image, and reference-frame conditioning in a single MLLM-to-DiT framework—preserving foreground performance while harmonizing illumination.",
-    "hero.team": "MoBack Research Team",
-    "hero.affil": "Authors & affiliations will be updated upon arXiv publication",
+    "hero.notes": "* Equal contribution · ‡ Project leader · † Corresponding author",
 
     "cta.watchFilm": "Watch Project Film",
     "cta.paper": "arXiv Paper",
@@ -581,7 +580,6 @@ const I18N = {
     "cta.hf": "Hugging Face",
     "cta.modelscope": "ModelScope",
     "cta.gallery": "Gallery",
-    "tag.soon": "Soon",
 
     "cinema.unmute": "Enable Sound",
 
@@ -683,11 +681,10 @@ const I18N = {
     "nav.benchmarks": "评测对比",
     "nav.cite": "学术引用",
 
-    "hero.badge": "开源发布 · 代码与权重现已开放下载",
+    "hero.badge": "arXiv:2612.03507 · 论文、代码与权重现已开放",
     "hero.title": "支持多模态灵活引导的端到端视频背景替换模型",
     "hero.subtitle": "在单一 MLLM–DiT 端到端架构中统一融合文本指令、背景参考图与编辑关键帧——完整保留前景表演的同时实现自然重打光。",
-    "hero.team": "MoBack 研究团队",
-    "hero.affil": "作者与机构信息将在 arXiv 论文公开时同步更新",
+    "hero.notes": "* 共同第一作者 · ‡ 项目负责人 · † 通讯作者",
 
     "cta.watchFilm": "有声观看宣传片",
     "cta.paper": "arXiv 论文",
@@ -695,7 +692,6 @@ const I18N = {
     "cta.hf": "模型 (Hugging Face)",
     "cta.modelscope": "模型 (ModelScope)",
     "cta.gallery": "效果画廊",
-    "tag.soon": "即将发布",
 
     "cinema.unmute": "开启声音",
 
